@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img"><style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}.pulse{animation:pulse 2s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555c61"/></marker></defs><rect x="0" y="0" width="720" height="280" rx="10" fill="#ffffff"/>
+<g font-size="12" text-anchor="middle" font-weight="600">
+<rect x="10" y="110" width="80" height="44" rx="6" fill="#26323a"/><text x="50" y="137" fill="#fff">NIC in</text>
+<rect x="120" y="104" width="120" height="56" rx="6" fill="#e3120b"/><text x="180" y="125" fill="#fff">PREROUTING</text><text x="180" y="142" fill="#fff" font-size="10.5" font-weight="400">conntrack · DNAT</text>
+<rect x="270" y="110" width="90" height="44" rx="22" fill="#e3ecf0" stroke="#121212"/><text x="315" y="137" fill="#121212">routing</text>
+<rect x="390" y="20" width="120" height="56" rx="6" fill="#2e6f8e"/><text x="450" y="41" fill="#fff">INPUT</text><text x="450" y="58" fill="#fff" font-size="10.5" font-weight="400">filter (to this host)</text>
+<rect x="390" y="104" width="120" height="56" rx="6" fill="#2e6f8e"/><text x="450" y="125" fill="#fff">FORWARD</text><text x="450" y="142" fill="#fff" font-size="10.5" font-weight="400">filter (routed)</text>
+<rect x="540" y="104" width="120" height="56" rx="6" fill="#e3120b"/><text x="600" y="125" fill="#fff">POSTROUTING</text><text x="600" y="142" fill="#fff" font-size="10.5" font-weight="400">SNAT · masquerade</text>
+<rect x="560" y="200" width="100" height="44" rx="6" fill="#26323a"/><text x="610" y="227" fill="#fff">NIC out</text>
+<rect x="390" y="200" width="120" height="56" rx="6" fill="#2e6f8e"/><text x="450" y="221" fill="#fff">OUTPUT</text><text x="450" y="238" fill="#fff" font-size="10.5" font-weight="400">local packets</text>
+<rect x="560" y="20" width="110" height="56" rx="6" fill="#e3ecf0" stroke="#cfd8dc"/><text x="615" y="44" fill="#121212">local process</text><text x="615" y="61" fill="#555c61" font-size="10.5" font-weight="400">nginx, sshd…</text>
+</g>
+<g stroke="#121212" stroke-width="1.8" fill="none" marker-end="url(#ar)">
+<path d="M90 132 H118"/><path d="M240 132 H268"/><path d="M360 125 C375 110 375 60 388 52"/><path d="M360 132 H388"/><path d="M510 48 H558"/><path d="M510 132 H538"/><path d="M615 76 C615 160 520 228 512 228"/><path d="M510 228 C540 210 580 180 595 162"/><path d="M600 160 V198"/></g>
+<rect x="120" y="200" width="240" height="56" rx="6" fill="#ffffff" stroke="#f5d76e" stroke-width="2"/><text x="240" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#121212">conntrack table</text><text x="240" y="240" text-anchor="middle" font-size="10.5" fill="#555c61">NAT decided on the 1st packet, reused after</text>
+<path d="M180 160 V198" stroke="#f5d76e" stroke-width="2" stroke-dasharray="4 3"/>
+<circle r="7" fill="#f5d76e" stroke="#000" stroke-width=".5"><animateMotion dur="5s" repeatCount="indefinite" path="M50 132 H180 H315 H450 H600 V222 H610"/></circle>
+</svg>

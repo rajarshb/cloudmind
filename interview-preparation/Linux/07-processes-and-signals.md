@@ -2,6 +2,24 @@
 
 [← Previous](06-users-groups-sudo.md) · [Index](README.md) · [Next →](08-boot-systemd-logs.md)
 
+## Start from zero: from a program on disk to a running process
+
+A **program** is a file: instructions the CPU can execute, plus some initial data. A **process** is that program *while it is running*, together with everything the kernel tracks for it. The same program file (`/usr/bin/python3`) can be running as 50 separate processes at once, each with its own memory and state.
+
+When the kernel starts a program, it builds a private memory layout for it:
+
+<p align="center"><img src="assets/05-process-memory-layout.svg" alt="Memory layout of a process" width="760"></p>
+
+*Figure: Low addresses at the bottom: the program's code, then global data, then the heap growing upward. Libraries and mapped files sit in the middle; the stack grows downward from the top. Each process has its own copy of this picture (chapter 9 explains how).*
+
+**How 200 processes share 8 CPU cores.** Each core can execute only one thread at a time. The kernel's **scheduler** gives each runnable thread a short turn (a few milliseconds), then saves its CPU registers, loads another thread's registers and lets that one run — a **context switch**. This happens thousands of times per second, so every program appears to run continuously. Threads that are waiting (for a keypress, a network packet, a disk read) don't take turns at all; they sleep until the event arrives. That's why a server with 500 processes can be 95% idle. How the scheduler decides who goes next — priorities, nice values and real-time classes — is explained in full in [chapter 10](10-cpu-scheduling-load.md).
+
+**Every process has a parent.** Processes are created by other processes (that's fork/exec, below), so they form a family tree with PID 1 (systemd) at the top. That tree is why "who started this?" is always answerable (`ps -ef --forest`), and why parents are responsible for collecting their children's exit status.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 A **program** is a file on disk. A **process** is a running instance: its own virtual memory, open file descriptors, a PID, a parent PID (PPID), credentials, and one or more **threads** (threads share memory; in Linux each thread is a "task" with its own TID). PID 1 is the init system (systemd); it's the ancestor of everything.
 
 ## How a process is born: fork → exec → wait
@@ -42,7 +60,7 @@ Why split it into fork and exec? Between the two, the child can rearrange itself
 
 ## Process states
 
-<p align="center"><img src="assets/04-process-state-machine.svg" alt="Process state diagram" width="760"></p>
+<p align="center"><img src="assets/06-process-state-machine.svg" alt="Process state diagram" width="760"></p>
 
 *Figure: The yellow dot is one process's life: it waits in the run queue, runs, sleeps on a read, wakes, blocks on disk (D), runs again and exits into a zombie until its parent calls wait().*
 
@@ -121,7 +139,7 @@ top - 10:42:13 up 17 days,  3:02,  2 users,  ①load average: 6.12, 4.80, 2.31
 - **③** **CPU split** (sums to 100% of all CPUs):<br> `us` user code · `sy` kernel (syscalls, network stack, page faults) · `ni` user code of niced processes · `id` idle · `wa` iowait: idle *while* some I/O was outstanding — a hint of disk wait, not a measure of disk load · `hi`/`si` hard/soft interrupts (high si = heavy network packet processing) · `st` steal: a hypervisor gave your vCPU's time to another VM (noisy neighbour; above a few % matters).
 - **④** **Memory**: low `free` is normal — Linux uses spare RAM as cache. Look at `avail Mem`.
 - **⑤** **Swap used** isn't alarming by itself; swap *activity* (vmstat `si/so`) is. **avail Mem** = estimate of memory available for new work without swapping.
-- **⑥** **PR/NI**: kernel priority and nice value (−20 highest priority … 19 lowest). `rt` = real-time.
+- **⑥** **PR** (priority as top displays it) and **NI** (nice). For normal tasks PR = 20 + nice, so 0–39, default 20; lower = bigger CPU share. Real-time tasks show negative PR or `rt`. The full 140-level scale is explained in [chapter 10](10-cpu-scheduling-load.md).
 - **⑦** **VIRT / RES / SHR**: virtual, resident, shared (part of RES that's shareable, e.g. libraries).
 - **⑧** **S** state.
 - **⑨** **%CPU** over the last refresh interval; 100% = one full core (Irix mode; press `I` to toggle).
@@ -164,6 +182,8 @@ $ readlink /proc/$P/cwd /proc/$P/exe
 `voluntary_ctxt_switches` high = it often waits (I/O, locks); `nonvoluntary_ctxt_switches` high = it keeps getting preempted (CPU contention or throttling).
 
 ## Priority: nice and renice
+
+Quick reference here; [chapter 10](10-cpu-scheduling-load.md) explains all 140 priority levels, the weights behind nice, and real-time scheduling.
 
 `nice -n 10 ./batch.sh` starts at lower priority; `renice -n 5 -p PID` changes it. Only root can raise priority (negative nice). For I/O priority: `ionice -c3 cmd` (idle class). Nice affects the CPU share under contention; it doesn't cap usage when the CPU is free (cgroups do that).
 

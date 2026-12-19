@@ -2,6 +2,105 @@
 
 [← Previous](02-the-shell.md) · [Index](README.md) · [Next →](04-permissions.md)
 
+## Start from zero: what a disk really stores
+
+Physically, a disk or SSD is just a very long row of numbered boxes called **sectors**. Each sector holds a fixed number of bytes — traditionally 512 bytes, on modern drives often 4096 bytes. The drive understands exactly two requests: "give me the contents of sector number N" and "write these bytes into sector number N". The sector number is called the **LBA** (Logical Block Address). A 1 TB drive with 512-byte sectors has about 1.95 billion of them, numbered 0, 1, 2, …
+
+**See your disk's sector sizes and total size**
+
+```bash
+$ lsblk -o NAME,SIZE,PHY-SEC,LOG-SEC      # physical and logical sector size per disk
+$ cat /sys/block/sda/size                 # total number of 512-byte sectors
+$ cat /sys/class/block/sda2/start         # sector where partition 2 begins
+```
+
+The drive has no idea what a "file" is. If you saved your CV straight onto a raw disk, you would have to remember yourself "my CV is in sectors 8,192 to 8,200, and it's 3,900 bytes long". With thousands of files, that is impossible. Something must keep the bookkeeping.
+
+## Why we need a filesystem
+
+A **filesystem** is an organised data structure written onto the disk itself that turns that sea of numbered sectors into named files and folders. It has to solve six problems:
+
+| Problem | How a filesystem (ext4 as example) solves it |
+|---|---|
+| Find a file by **name** | **Directories**: special files containing a list of "name → inode number" pairs |
+| Know **where** a file's bytes are | Each file has an **inode** that records which disk blocks hold its data |
+| Know which space is **free** | **Bitmaps**: one bit per block (and per inode) saying used or free |
+| Store **information about** a file | The inode also stores size, owner, permissions, timestamps |
+| Let files **grow and shrink** | Allocate and free blocks anywhere on the disk; files need not be contiguous |
+| Survive a **crash or power cut** | A **journal** records intended changes first, so a half-finished update can be repaired |
+
+**Library analogy:** the disk is a warehouse of numbered shelves (sectors). The **directory** is the alphabetical catalogue ("*Linux Handbook* → card #1048"). The **inode** is the catalogue card: who owns the book, how long it is, when it was changed, and which shelves its pages are on. The **bitmap** is the list of empty shelves. The **journal** is the librarian's notebook of "about to move these books" so work can be finished after an interruption.
+
+## Sectors, blocks and pages: three different units
+
+- **Sector**: the drive's unit (512 B or 4 KiB). Fixed by hardware.
+- **Block**: the filesystem's unit of allocation, chosen at format time — almost always **4 KiB** = 8 sectors of 512 B. A 1-byte file still uses one whole 4 KiB block. Working in blocks keeps the bookkeeping 8× smaller.
+- **Page**: the memory unit (4 KiB on x86). Matching block and page size lets the kernel cache one disk block in exactly one memory page (the page cache, chapter 9).
+
+## Partitions, formatting and mounting
+
+1. **Partitioning** splits one disk into independent regions (for example "sectors 2048 to 1,050,623 = partition 1"). The partition table (GPT on modern systems) sits at the start of the disk. Each partition appears as its own device: `/dev/sda1`, `/dev/nvme0n1p2`.
+2. **Formatting** (`mkfs.ext4 /dev/sda2`) writes an empty filesystem structure into a partition: superblock, bitmaps, an empty inode table, an empty root directory, a journal.
+3. **Mounting** (`mount /dev/sda2 /data`) tells the kernel "show the contents of that filesystem at the folder /data". From then on, every path under /data is looked up in that filesystem. That's how many disks appear as one single tree starting at `/`.
+
+## How Linux goes from a file name to disk sectors
+
+<p align="center"><img src="assets/03-file-name-to-disk-sectors.svg" alt="From a file name to disk sectors" width="760"></p>
+
+*Figure: The yellow dot follows one lookup: name → directory entry → inode number → inode → extent → filesystem block → disk sector → bytes in memory. Every step after the first is usually answered from RAM caches; only cache misses touch the disk.*
+
+> **Animation:** A yellow dot follows one lookup: path, directory entry, inode, extent, filesystem block, disk sector, and finally the bytes arriving in memory. *(Animated SVG: GitHub plays it inline. If your viewer shows it still, open the SVG file in a browser.)*
+
+Here is the same journey in words, with real numbers you can reproduce:
+
+1. **Path lookup.** The kernel starts at the root directory `/` (its inode number is always 2 on ext4), reads its contents, finds the entry `etc → inode 1835009`, reads that directory and finds `hosts → inode 1835021`. A directory really is just a file whose content is a list of names and inode numbers.
+2. **Locate the inode.** ext4 splits the disk into *block groups* (128 MiB each), and each group stores a fixed number of inodes (here 8,192). So inode 1835021 lives in group `(1835021 − 1) ÷ 8192 = 224`, at slot `(1835021 − 1) mod 8192 = 12` in that group's inode table. With 256-byte inodes that's byte offset 12 × 256 = 3,072 into the table. Pure arithmetic — no searching.
+3. **Read the inode.** It says: regular file, 221 bytes, owner root, mode 0644, and its data **extent**: "logical block 0 of this file is physical block 9,502,721 of the filesystem, length 1 block".
+4. **Block → sector.** One 4 KiB block = 8 sectors of 512 B, so filesystem block 9,502,721 starts at sector 9,502,721 × 8 = 76,021,768 *counted from the start of the partition*.
+5. **Partition → disk.** The partition starts at disk sector 2,099,200, so the drive is asked for LBA 76,021,768 + 2,099,200 = 78,120,968 (8 sectors).
+6. **The drive does its part.** A hard disk moves its head to that track; an SSD's controller (its *flash translation layer*) looks up which flash page currently holds that LBA.
+
+**Reproduce it yourself (ext4 on a plain partition; replace sda2 with your root device from df /)**
+
+```bash
+$ ls -i /etc/hosts                                   # inode number
+$ sudo debugfs -R "imap <1835021>" /dev/sda2          # which block group and offset hold that inode
+$ sudo debugfs -R "stat /etc/hosts" /dev/sda2          # full inode, including EXTENTS: (0):9502721
+$ sudo filefrag -v /etc/hosts                         # same extents via a normal tool
+$ cat /sys/class/block/sda2/start                     # partition start sector
+$ sudo dd if=/dev/sda2 bs=4096 skip=9502721 count=1 2>/dev/null | head -c 120   # read the raw block: it's your hosts file
+```
+
+**sudo debugfs -R "stat /etc/hosts" /dev/sda2 (excerpt)**
+
+```text
+Inode: ①1835021   Type: regular    Mode:  0644   Flags: ②0x80000
+User:     0   Group:     0   Size: ③221
+Links: 1   Blockcount: ④8
+ctime: 0x66fd2a3d -- Wed Oct  2 11:20:45 2026
+mtime: 0x66fd2a3d -- Wed Oct  2 11:20:45 2026
+EXTENTS:
+⑤(0):9502721
+```
+
+**What each numbered field means:**
+
+- **①** The inode number from the directory entry.
+- **②** **Flags 0x80000** = EXT4_EXTENTS_FL: this file uses extents (not old-style block pointers).
+- **③** **Size** in bytes: only the first 221 bytes of the block are meaningful.
+- **④** **Blockcount** in 512-byte units: 8 × 512 = one 4 KiB block allocated.
+- **⑤** **Extent list**: "logical block 0 → physical block 9502721". A big file shows ranges like `(0-32767):1081344-1114111`.
+
+**How big files are tracked.** Older filesystems stored one pointer per block (a 1 GiB file needed 262,144 pointers, spread over "indirect blocks"). ext4 stores **extents** instead: "these N blocks are contiguous starting at X". Four extents fit inside the inode itself; larger or fragmented files get a small tree of extent blocks. XFS and btrfs use the same idea with B+trees.
+
+**Why this is fast in practice.** Recently used directory entries (the *dentry cache*), inodes (the *inode cache*) and data blocks (the *page cache*) all stay in RAM, so a second `cat /etc/hosts` never touches the disk. Run `sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'` on a test VM and time the first `ls -R /usr` versus the second to feel the difference.
+
+**Which filesystem?** ext4 (Ubuntu/Debian default, very robust), XFS (RHEL default, scales well for large files and parallel writes), btrfs and ZFS (snapshots, checksums, compression), tmpfs (lives in RAM), and network filesystems like NFS. Chapter 22 goes inside ext4 and XFS in depth. With that foundation, the rest of this chapter — the directory layout, links, `ls -l` and `stat` — is about using the structures you now understand.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 There are no drive letters. One tree starts at `/` (root), and every disk, USB stick or network share is **mounted** somewhere inside it.
 
 | Path | What's there | Why an SRE cares |
@@ -22,7 +121,7 @@ There are no drive letters. One tree starts at `/` (root), and every disk, USB s
 
 A file has three separate parts. The **data blocks** hold the bytes. The **inode** holds the metadata: type, permissions, owner, size, timestamps, link count, and pointers to the data blocks — but *not the name*. The **directory entry** (dentry) is just a name → inode number mapping stored inside a directory.
 
-<p align="center"><img src="assets/03-inode-and-hard-links.svg" alt="Directory entries pointing to an inode" width="760"></p>
+<p align="center"><img src="assets/04-inode-and-hard-links.svg" alt="Directory entries pointing to an inode" width="760"></p>
 
 *Figure: Two names (hard links) share inode 1048, so its link count is 2. A symlink is its own inode whose content is a path. Deleting a name decrements the link count; data is freed only when the count is 0 *and* no process has the file open.*
 

@@ -2,6 +2,18 @@
 
 [← Previous](16-bash-scripting.md) · [Index](README.md) · [Next →](18-performance-tuning.md)
 
+## Start from zero: security ideas you need first
+
+- **Authentication vs authorization.** Authentication proves *who* you are (password, key, certificate). Authorization decides *what* you may do (file permissions, sudo rules, SELinux policy). Most incidents involve getting one of them wrong.
+- **Hashing.** A one-way function: easy to compute from a password, practically impossible to reverse. Systems store salted, deliberately slow hashes, never passwords, so a stolen `/etc/shadow` doesn't reveal passwords directly.
+- **Public-key cryptography.** You generate a key pair: a **private key** you never share and a **public key** you can give to anyone. Something signed with the private key can be verified with the public key. SSH login works this way: the server stores your public key and asks your client to sign a fresh challenge; only the holder of the private key can. TLS certificates are public keys vouched for by a certificate authority.
+- **Least privilege.** Give every user and service the minimum access it needs, so a compromise can't spread.
+- **Defence in depth.** Assume each layer will fail sometimes: network firewalls, SSH hardening, sudo policy, file permissions, capabilities, seccomp, SELinux/AppArmor and auditing each catch what the others miss.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 ## SSH: how it works and how to debug it
 
 #### Step-by-step: SSH connection setup

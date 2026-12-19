@@ -2,6 +2,20 @@
 
 [← Previous](15-troubleshooting-methodology.md) · [Index](README.md) · [Next →](17-security.md)
 
+## Start from zero: what a shell script is
+
+A **shell script** is a text file containing the same commands you'd type, run one after another. It's how SREs automate repetitive work: checks, cleanups, deploy steps, data collection across hosts.
+
+1. The first line, `#!/usr/bin/env bash`, is the **shebang**. When you run `./script.sh`, the kernel reads those first two bytes (`#!`) and runs the named interpreter with your file as its argument.
+2. The file needs execute permission (`chmod +x script.sh`), or you run it explicitly with `bash script.sh`.
+3. The script runs in a **new, non-interactive bash process**: it doesn't read your `.bashrc`, and variables it sets disappear when it ends (unless you `source` it instead).
+
+**Three facts behind most script bugs:** (1) every variable is a **string**, and unquoted variables get split on spaces and expanded as wildcards; (2) every command returns an **exit status** (0 = success), but bash carries on after failures unless told otherwise (`set -e`); (3) a pipeline's status is only its *last* command's unless `set -o pipefail`. The template in this chapter exists to neutralise exactly these three traps.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 You'll be asked to write a small script live: parse a log, check a fleet, rotate files, retry a command. What gets graded: correctness, safety, readability, error handling.
 
 **A production-quality template**

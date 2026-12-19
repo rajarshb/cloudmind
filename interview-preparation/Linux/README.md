@@ -2,7 +2,7 @@
 
 One guide, read in order. Every chapter starts from nothing, shows the mechanism in a picture, gives you commands to run, takes their output apart field by field, then ends with the questions interviewers actually ask and how a strong candidate answers them.
 
-`19 chapters` `60+ annotated commands` `103 interview questions with answers` `10 animated diagrams` `20+ Mermaid flowcharts`
+`26 chapters` `90+ annotated commands` `131 interview questions with answers` `25 SVG diagrams (18 animated)` `22+ Mermaid flowcharts`
 
 <p align="center"><img src="assets/01-linux-system-layers.svg" alt="Layers of a Linux system" width="760"></p>
 
@@ -14,23 +14,24 @@ One guide, read in order. Every chapter starts from nothing, shows the mechanism
 
 | File | What it is | Best for |
 |---|---|---|
-| `README.md` + `01`–`21` chapter files | The full guide in Markdown with animated SVG diagrams and Mermaid flowcharts, rendered directly by GitHub | Reading and studying on GitHub |
-| [`Linux-for-SRE-interviews.pdf`](Linux-for-SRE-interviews.pdf) | 64-page A4 PDF with bookmarks and clickable contents; animations shown as still images and step-throughs as numbered lists | Offline / tablet / printing |
+| `README.md` + `01`–`28` chapter files | The full guide in Markdown with animated SVG diagrams and Mermaid flowcharts, rendered directly by GitHub | Reading and studying on GitHub |
+| [`Linux-for-SRE-interviews.pdf`](Linux-for-SRE-interviews.pdf) | 117-page A4 PDF with bookmarks and clickable contents; animations shown as still images and step-throughs as numbered lists | Offline / tablet / printing |
 | [`linux-sre-guide.html`](linux-sre-guide.html) | The interactive single-page version: step-through flows with Previous / Next / Play, searchable question bank with progress tracking, copy buttons | Download and open locally in a browser |
-| `assets/` | The 10 animated SVG diagrams used by the chapters | Reuse in notes or slides |
+| `assets/` | The 25 SVG diagrams (18 animated) used by the chapters | Reuse in notes or slides |
 
 ### How the visuals work on GitHub
 
 - **Animated diagrams** are SVG files with built-in animation (SMIL `animateMotion` for moving dots, CSS keyframes for flowing dashed lines and pulsing queues). GitHub renders SVGs as images, and browsers play their animations inline. Each figure has a short "Animation" note saying what the motion shows.
-- **Step-through flows** (boot, fork/exec, DNS, SSH, the 60-second checklist, `ls -l`) that use buttons in the HTML version are drawn here as **Mermaid** sequence diagrams or flowcharts — GitHub renders `mermaid` code blocks natively — followed by every step written out in full.
+- **Step-through flows** (boot, fork/exec, DNS, SSH, the 60-second checklist, `ls -l`, the page-table walk, a connection through NAT and conntrack) that use buttons in the HTML version are drawn here as **Mermaid** sequence diagrams or flowcharts — GitHub renders `mermaid` code blocks natively — followed by every step written out in full.
 - **Deep-dive diagrams** were added for the Markdown edition: path resolution, the permission decision, the kernel task state machine, memory reclaim, CPU-quota throttling (Gantt), the buffered write path, the full TCP state machine, SYN/accept queues, the packet receive path, the container runtime and cgroup tree, a troubleshooting decision tree and the security layers.
+- **"Start from zero" sections** open every chapter: what the thing is, why it exists and how it works step by step, with analogies and worked examples, before any commands.
 - **Annotated command output** uses circled numbers ①②③ placed inside the output; the list under each block explains that field and how to judge it.
 - **Interview answers** are collapsible `<details>` blocks: answer out loud first, then expand.
 
 ## How to use this guide
 
 1. **Get a machine.** Install Ubuntu 24.04 in a VM (VirtualBox/UTM), use WSL2 on Windows, or run `docker run -it --rm ubuntu:24.04 bash`. On a Mac, `multipass launch` gives you a real Ubuntu VM in one command. Run *every* command you see. Reading output is a skill you only get by looking at a lot of it.
-2. **Read chapters 1–8 in order.** They are the foundation. Chapters 9–15 are what separates IC4 from IC6. Chapter 19 is the interview itself.
+2. **Read chapters 1–8 in order.** They are the foundation. Chapters 9–15 are what separates IC4 from IC6. Chapter 19 is the interview itself. Chapters 20–26 are deep dives (memory, concurrency, filesystems, firewalls, virtual networking, time, GPU hosts) for IC5/IC6 and AI-infrastructure roles.
 3. **Each annotated output** has red numbers ① placed inside the output. The list below it says what that field is and how to judge it.
 4. **Answer out loud.** In the Q&A bank, read the question, answer it to yourself, then open the answer. Interviewers grade the *path* of your reasoning, not just the conclusion.
 
@@ -74,8 +75,15 @@ Reasons from kernel internals to fleet behaviour: scheduler latency, memory recl
 | 17 | [17 · Security essentials](17-security.md) | SSH handshake and hardening, capabilities, SELinux/AppArmor, seccomp, auditd, patching. |
 | 18 | [18 · Tuning: limits and sysctls](18-performance-tuning.md) | File-descriptor limits at three levels, the sysctls that matter and why, THP, safe tuning practice. |
 | 19 | [19 · Interview scenarios, solved end to end](19-interview-scenarios.md) | Solved scenarios: `ls`, `curl`, slow website, disk full, can't SSH, 100% CPU/hung process, exit 137, intermittent timeouts. |
-| 20 | [Interview question bank](20-interview-question-bank.md) | 103 questions with model answers, collapsible, grouped by topic and tagged IC4/IC5/IC6. |
-| 21 | [30-day study plan](21-study-plan-and-cheat-sheet.md) | 30-day plan with hands-on labs, plus a one-page cheat sheet of commands and numbers. |
+| 20 | [20 · Deep dive: memory internals](20-memory-internals.md) | Multi-level page tables and the TLB, reading /proc/PID/maps, mmap vs read, shared memory, huge pages (THP vs hugetlb), NUMA and automatic NUMA balancing. |
+| 21 | [21 · Deep dive: concurrency internals](21-concurrency-internals.md) | Threads as kernel tasks (clone flags, TGID/TID), futexes and lock contention, epoll (level vs edge, thundering herd) vs io_uring. |
+| 22 | [22 · Deep dive: filesystem and block internals](22-filesystem-internals.md) | ext4 block groups and extents (dumpe2fs, filefrag), XFS allocation groups (xfs_info), mdadm RAID, LVM COW snapshots, LUKS keyslots, NFS failure modes. |
+| 23 | [23 · Deep dive: writing firewall rules, NAT and conntrack](23-firewall-nat-conntrack.md) | An nftables ruleset built step by step with safe rollout, iptables equivalent, NAT gateway and port forward, conntrack decoded, nft monitor trace. |
+| 24 | [24 · Hands-on: bridges, veth, network namespaces, VLANs and bonding](24-virtual-networking-lab.md) | Hands-on labs: network namespaces + veth + bridge + NAT (how Docker works), VLAN sub-interfaces, bonding modes and /proc/net/bonding, netem fault injection. |
+| 25 | [25 · Deep dive: time, clocks and synchronization](25-time-sync.md) | Kernel clocks, NTP offset maths, chronyc tracking/sources decoded, what clock skew breaks, leap seconds and smearing, PTP. |
+| 26 | [26 · Deep dive: GPU and AI-infrastructure hosts](26-gpu-ai-infrastructure.md) | nvidia-smi decoded, Xid errors, topo -m (NVLink/PIX/SYS), PCIe link training, pinned memory and memlock, RDMA (InfiniBand vs RoCE), ibstat, NCCL checks. |
+| 27 | [Interview question bank](27-interview-question-bank.md) | 131 questions with model answers, collapsible, grouped by topic and tagged IC4/IC5/IC6. |
+| 28 | [30-day study plan](28-study-plan-and-cheat-sheet.md) | 30-day plan with hands-on labs, plus a one-page cheat sheet of commands and numbers. |
 
 ## Suggested path
 
@@ -84,7 +92,8 @@ flowchart LR
     A["Ch 1-8<br/>Foundations"] --> B["Ch 9-14<br/>Internals: memory, CPU,<br/>storage, network, kernel, containers"]
     B --> C["Ch 15-18<br/>Method, scripting,<br/>security, tuning"]
     C --> D["Ch 19<br/>Scenarios"]
-    D --> E["Ch 20<br/>Question bank"]
+    D --> DD["Ch 20-26<br/>Deep dives: memory, concurrency,<br/>filesystems, firewall, virtual net,<br/>time, GPU hosts"]
+    DD --> E["Ch 27<br/>Question bank"]
     E --> F["Mock interviews<br/>on a VM you break on purpose"]
 ```
 

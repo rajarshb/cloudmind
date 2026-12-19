@@ -1,6 +1,22 @@
 # 19 · Interview scenarios, solved end to end
 
-[← Previous](18-performance-tuning.md) · [Index](README.md) · [Next →](20-interview-question-bank.md)
+[← Previous](18-performance-tuning.md) · [Index](README.md) · [Next →](20-memory-internals.md)
+
+## Start from zero: how to answer an open-ended interview question
+
+Scenario questions ("the site is slow", "the disk is full") have no single right answer. Interviewers grade **how you think**. A structure that works for every one of them:
+
+1. **Clarify.** What exactly is the symptom, for whom, since when, and what changed? ("Is it all users or one region? Any deploy in the last hour?")
+2. **Assess impact and stabilise.** Check the dashboards; if users are suffering, say how you would mitigate first (roll back, drain the host, fail over) before deep debugging.
+3. **Form hypotheses and test the cheapest first.** Say what you would run, what output you expect for each hypothesis, and what you'd conclude. ("If vmstat shows high *b* and *wa*, I'd suspect I/O and move to iostat.")
+4. **Narrow down to the root cause.** From host-level resources to the process, to the function or query or packet.
+5. **Fix and prevent.** The permanent fix, plus monitoring, alerting, capacity or design changes so it can't recur silently, and a blameless postmortem.
+
+Think aloud the whole time, state your assumptions, and when you don't know a command's exact flags, say what you're trying to learn from it — that's worth more than silent recall.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
 
 These are the open-ended "debug this" rounds. Each answer shows the structure graders look for: clarify, check impact, gather data from broad to narrow, mitigate, root-cause, prevent.
 
@@ -85,4 +101,4 @@ Intermittent = look for limits that are hit only at peaks. Check: accept queue o
 
 ---
 
-[← Previous](18-performance-tuning.md) · [Index](README.md) · [Next →](20-interview-question-bank.md)
+[← Previous](18-performance-tuning.md) · [Index](README.md) · [Next →](20-memory-internals.md)

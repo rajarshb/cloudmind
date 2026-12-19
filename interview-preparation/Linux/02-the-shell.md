@@ -2,6 +2,33 @@
 
 [← Previous](01-what-is-linux.md) · [Index](README.md) · [Next →](03-filesystem-and-inodes.md)
 
+## Start from zero: terminals, shells and commands
+
+Before graphical desktops, people used computers through a **terminal**: a keyboard and a screen connected to the machine, showing only text. Today the terminal is a program (Terminal on macOS, Windows Terminal, an SSH client), but the idea is the same: you type text, the computer answers with text. Servers in a data centre have no screen at all, so text is how SREs work with them, usually over SSH.
+
+Inside the terminal runs a **shell**. The shell is just a program — usually `bash` — whose job is a simple loop:
+
+1. Print a prompt and wait for you to type a line.
+2. Split the line into words and work out which program you mean.
+3. Ask the kernel to start that program, connecting its input and output to your terminal.
+4. Wait for it to finish, remember whether it succeeded, and go back to step 1.
+
+A **command** is usually nothing more than the name of a program file on disk. When you type `ls`, bash finds the file `/usr/bin/ls` and runs it. A few commands, like `cd`, are built into the shell itself because they must change the shell's own state (its current directory). That is the whole magic: **the shell is a program that starts other programs**.
+
+**Where does bash look for programs?** In the directories listed in the `PATH` variable, in order. If you type `python3`, bash checks `/usr/local/bin/python3`, then `/usr/bin/python3`, and so on. "command not found" means no directory in PATH contains a file with that name.
+
+**Input and output, the key idea.** Every running program starts with three open "channels" provided by the kernel, numbered 0, 1 and 2:
+
+- **0 — standard input (stdin)**: where it reads input from (normally your keyboard).
+- **1 — standard output (stdout)**: where it writes normal results (normally your screen).
+- **2 — standard error (stderr)**: where it writes error messages (also your screen, but a separate channel).
+
+Because programs only talk to these numbered channels, the shell can secretly reconnect them: to a file (*redirection*), or to another program (*a pipe*). That's why small single-purpose tools can be snapped together like Lego — the "Unix philosophy" that makes the command line so powerful.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 A **terminal** is the window; the **shell** (usually `bash`, sometimes `zsh`) is the program inside it that reads what you type, finds the program, starts it, and shows its output. The prompt `user@host:~$` means: user, machine, current directory (`~` = your home), and `$` = normal user (`#` = root).
 
 ## Anatomy of a command

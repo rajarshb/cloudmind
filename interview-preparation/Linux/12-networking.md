@@ -2,6 +2,50 @@
 
 [← Previous](11-storage-and-io.md) · [Index](README.md) · [Next →](13-kernel-internals.md)
 
+## Start from zero: how computers talk
+
+Data crosses a network in small chunks called **packets** (typically up to 1,500 bytes). A 10 MB download is several thousand packets, each travelling independently and reassembled at the other end. To deliver them, every packet needs addresses at several levels, a bit like a letter with a building address, a floor and a person's name.
+
+| Address | Identifies | Example | Used by |
+|---|---|---|---|
+| **MAC address** | A network card, on the local network only | `0a:1b:2c:3d:4e:5f` | Switches (layer 2) |
+| **IP address** | A machine's interface, globally routable | `10.0.12.34`, `2001:db8::5` | Routers (layer 3) |
+| **Port** | A program on that machine (0–65535) | 443 = HTTPS, 22 = SSH | The kernel's TCP/UDP code (layer 4) |
+
+A connection is identified by five things: protocol, source IP, source port, destination IP, destination port (the **5-tuple**). Your browser's connection might be `TCP 192.168.1.20:51522 → 93.184.215.14:443`; the random source port (an *ephemeral port*) lets the reply find the right tab.
+
+### Layers: each one wraps the one above
+
+<p align="center"><img src="assets/12-packet-encapsulation.svg" alt="Packet encapsulation" width="760"></p>
+
+*Figure: Sending wraps data in headers from the top down; receiving unwraps from the bottom up. Each device only reads the layer it cares about: a switch reads the Ethernet header, a router reads the IP header, the destination kernel reads TCP and hands the data to the program on that port.*
+
+### IP addresses and subnets, worked through in binary
+
+An IPv4 address is 32 bits, written as four numbers 0–255. The **prefix length** after the slash says how many leading bits name the *network*; the rest name the *host* within it. Take `10.0.12.34/20`:
+
+**10.0.12.34/20 in binary**
+
+```text
+address   00001010.00000000.00001100.00100010   = 10.0.12.34
+mask /20  11111111.11111111.11110000.00000000   = 255.255.240.0  (20 ones)
+network   00001010.00000000.00000000.00000000   = 10.0.0.0       (address AND mask)
+broadcast 00001010.00000000.00001111.11111111   = 10.0.15.255    (host bits all 1)
+hosts     2^(32-20) = 4096 addresses, 4094 usable (minus network and broadcast)
+```
+
+Why it matters: when sending, the kernel checks "is the destination inside my network?" (same network bits). If yes, it delivers directly on the local link, finding the MAC address with **ARP** ("who has 10.0.12.40? tell 10.0.12.34"). If not, it sends the packet to the **default gateway** (a router) and lets it forward. Wrong masks and wrong gateways are among the most common real-world networking faults.
+
+### Why TCP exists, and when UDP is used instead
+
+IP is **best effort**: packets can be lost, duplicated, delayed or arrive out of order. **TCP** builds a reliable, ordered byte stream on top: it numbers every byte, the receiver acknowledges what it got, lost data is retransmitted, and flow control and congestion control stop a fast sender from overwhelming the receiver or the network. The price is a setup handshake and some latency. **UDP** just sends individual datagrams with ports and a checksum — no setup, no retransmission — which suits DNS lookups, video, games and QUIC (HTTP/3), which implements its own reliability.
+
+**DNS** exists because humans remember names and computers route numbers: it's the distributed phone book that turns `api.example.com` into an IP address. Nearly every "the site is down" investigation touches DNS, TCP or routing — which is why this chapter is the longest.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 ## The layers you'll debug
 
 | Layer | What | Linux tools | Typical failure |
@@ -120,7 +164,7 @@ $ cat /etc/resolv.conf          # nameserver, search domains, options ndots:5 (K
 
 ## TCP: the handshake and the teardown
 
-<p align="center"><img src="assets/08-tcp-handshake-and-teardown.svg" alt="TCP three-way handshake and four-way close" width="760"></p>
+<p align="center"><img src="assets/13-tcp-handshake-and-teardown.svg" alt="TCP three-way handshake and four-way close" width="760"></p>
 
 *Figure: Whoever closes first ends in TIME_WAIT. A side stuck in CLOSE_WAIT received the peer's FIN but its application never called close() — almost always an application bug (leaked connections).*
 
@@ -165,7 +209,7 @@ $ cat /proc/sys/net/ipv4/ip_local_port_range   # 32768 60999 by default ≈ 28k 
 
 ## "Connection refused" vs "timed out"
 
-<p align="center"><img src="assets/09-refused-vs-timeout.svg" alt="Refused vs timeout" width="760"></p>
+<p align="center"><img src="assets/14-refused-vs-timeout.svg" alt="Refused vs timeout" width="760"></p>
 
 ## curl: timing every phase
 

@@ -2,7 +2,38 @@
 
 [← Previous](10-cpu-scheduling-load.md) · [Index](README.md) · [Next →](12-networking.md)
 
-<p align="center"><img src="assets/07-storage-io-stack.svg" alt="Linux storage stack" width="760"></p>
+## Start from zero: how storage devices work
+
+Chapter 3 described a disk as numbered sectors. How fast those sectors can be read depends entirely on the technology underneath:
+
+<p align="center"><img src="assets/10-hdd-vs-ssd.svg" alt="Hard disk versus SSD internals" width="760"></p>
+
+*Figure: A hard disk spends milliseconds moving a head to the right track; an SSD answers in tens of microseconds and can serve many requests in parallel, but has its own rules about writing and erasing flash.*
+
+|   | HDD | SATA SSD | NVMe SSD |
+|---|---|---|---|
+| Random 4 KiB read latency | 5–10 ms (seek + rotation) | ~100 µs | ~20–100 µs |
+| Random IOPS | ~100–200 | tens of thousands | hundreds of thousands to millions |
+| Sequential throughput | ~150–250 MB/s | ~550 MB/s (SATA limit) | 3–14 GB/s (PCIe 3/4/5) |
+| Command queues | 1 queue, 32 deep (AHCI/NCQ) | same | up to 64K queues × 64K deep, one per CPU |
+| Best at | Cheap capacity, sequential | General use | Databases, high-IOPS, low latency |
+
+**Flash rules that leak into operations.** Flash can't overwrite in place: it writes fresh pages and erases whole blocks later. The drive's **flash translation layer** (FTL) keeps a map from LBAs to physical pages and runs **garbage collection** in the background. Telling the drive which blocks are no longer used (**TRIM**/discard, done weekly by `fstrim.timer`) keeps it fast. Cells wear out after a number of writes, so drives are rated in total terabytes written (TBW); `nvme smart-log` shows "percentage_used".
+
+### Four words that describe any storage
+
+- **Latency**: how long one I/O takes (ms or µs). What a single request feels.
+- **IOPS**: how many I/Os per second the device completes.
+- **Throughput**: bytes per second (MB/s) = IOPS × I/O size.
+- **Queue depth**: how many I/Os are in flight at once. They're tied together by **Little's law**: IOPS ≈ queue depth ÷ latency. One thread doing synchronous 100 µs reads can only reach ~10,000 IOPS no matter how fast the drive is — you need parallelism to use an NVMe drive fully.
+
+**Why the kernel has an I/O stack at all:** to cache (page cache), to merge and reorder small requests into fewer large ones, to share the device fairly between processes, and to present every kind of device — local, RAID, encrypted, network — through the same file API.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
+<p align="center"><img src="assets/11-storage-io-stack.svg" alt="Linux storage stack" width="760"></p>
 
 *Figure: A write normally stops at the page cache and returns immediately. Kernel flusher threads write dirty pages to disk later (default ≈ 30 s age or when dirty limits are hit). Power loss before then loses that data unless the app called fsync().*
 

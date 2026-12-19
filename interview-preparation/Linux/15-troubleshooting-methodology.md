@@ -2,6 +2,26 @@
 
 [← Previous](14-containers-namespaces-cgroups.md) · [Index](README.md) · [Next →](16-bash-scripting.md)
 
+## Start from zero: how to think about performance problems
+
+Every system is a set of **resources** (CPUs, memory, disks, network links, but also locks, thread pools and connection pools) that requests pass through. Three questions describe any resource — the **USE method**:
+
+- **Utilization**: what fraction of the time is it busy? A supermarket checkout that is busy 80% of the day.
+- **Saturation**: is work queuing because it's busy? The line of shoppers waiting. Saturation is what users feel as slowness.
+- **Errors**: is it failing? The card reader that rejects payments.
+
+**Why queues explode near 100%.** When a resource's utilization goes from 50% to 90%, waiting time doesn't grow by half — it grows several times over, because random bursts pile up with no spare capacity to drain them. That's why a disk at 95% utilization can make an app 10× slower, and why SREs keep headroom.
+
+**Latency vs throughput.** Latency is how long one request takes; throughput is how many requests finish per second. They're linked by **Little's law**: requests in the system = throughput × latency. If an API handles 1,000 requests/s at 50 ms each, about 50 requests are in flight at any moment — so a 40-thread pool is already a bottleneck.
+
+**Averages lie; use percentiles.** An average of 100 ms can hide that 1 in 100 requests takes 3 seconds. p50 (median), p95 and p99 latency describe what real users experience, and tail latency (p99) is what most performance interviews focus on.
+
+The method in this chapter is: find which resource is saturated or erroring (broad tools first), then drill into who is using it and why (specific tools), while mitigating user impact as early as possible.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 Interviewers care less about the right command than about a **method**: form a hypothesis, choose the cheapest test that splits the possibilities, read the evidence, narrow, repeat — and say out loud what you're ruling out. Mitigate first (restore service), root-cause second.
 
 ## The USE method (Brendan Gregg)

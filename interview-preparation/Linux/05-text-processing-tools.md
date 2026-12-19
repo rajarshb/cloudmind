@@ -2,6 +2,32 @@
 
 [← Previous](04-permissions.md) · [Index](README.md) · [Next →](06-users-groups-sudo.md)
 
+## Start from zero: text streams and patterns
+
+Almost everything an SRE reads is **text**: logs, configuration files, command output, `/proc`. A text file is simply a sequence of lines separated by newline characters. The tools in this chapter each do one thing to a stream of lines — keep some lines (grep), change some text (sed), pick columns and calculate (awk), sort them (sort), count them (uniq, wc) — and you chain them with pipes. Learning them means you can answer questions like "which IP caused most of the errors in the last hour?" in seconds, on any machine, without installing anything.
+
+### Regular expressions in five minutes
+
+A **regular expression** (regex) is a pattern that describes text. grep, sed and awk all use them.
+
+| Pattern | Matches | Example |
+|---|---|---|
+| `abc` | The literal text abc | `grep timeout` |
+| `.` | Any single character | `h.t` matches hat, hot, h9t |
+| `*` | Previous item 0 or more times | `ab*c` matches ac, abc, abbbc |
+| `+`, `?` | 1 or more / 0 or 1 times (extended regex: `grep -E`) | `[0-9]+` = a number |
+| `[abc]`, `[0-9]`, `[^0-9]` | One character from a set / range / NOT in the set | `5[0-9][0-9]` = any 5xx status |
+| `^`, `$` | Start / end of line | `^#` = comment lines, `^$` = empty lines |
+| `{n,m}` | Between n and m repetitions | `[0-9]{1,3}` |
+| `a\|b`, `( )` | Either / grouping | `(GET\|POST) /api` |
+| `\.` | A literal dot (escape a special character) | `10\.0\.0\.1` |
+
+Remember to quote patterns in single quotes (`grep -E '5[0-9]{2}'`) so the shell doesn't interpret `*`, `$` or `|` before grep sees them.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 Logs, configs and `/proc` are text. Being fast with these tools is tested directly ("count the 5xx per endpoint from this access log") and indirectly (everything else).
 
 ## grep: find lines

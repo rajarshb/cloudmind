@@ -2,6 +2,22 @@
 
 [← Previous](07-processes-and-signals.md) · [Index](README.md) · [Next →](09-memory.md)
 
+## Start from zero: why booting is a chain
+
+When you press the power button, RAM is empty and the CPU knows nothing about disks, filesystems or Linux. This is the **bootstrap problem** ("pulling yourself up by your bootstraps"): a program is needed to load programs, but no program is loaded yet. The solution is a chain where each stage is just smart enough to load the next, bigger one:
+
+1. **Firmware** (UEFI, or older BIOS) is stored in a chip on the motherboard, so it is available instantly. It tests the hardware and knows how to read a disk well enough to load one small file.
+2. **Boot loader** (GRUB) understands filesystems and can show a menu. Its job is to load the kernel file and a helper filesystem image into RAM and jump to the kernel.
+3. **Kernel** sets up memory management, CPUs and drivers — but may not yet have the drivers needed to reach the real root disk (RAID, encryption, NVMe, network storage).
+4. **initramfs**, a tiny temporary filesystem in RAM, provides those drivers and tools, mounts the real root filesystem and hands over.
+5. **init** — the first user-space process, PID 1, today **systemd** — starts everything else: mounts, networking, logging, SSH, your applications. It keeps running until shutdown and is the ancestor of every process.
+
+Two words you'll hear constantly: a **daemon** is a background program with no terminal (names often end in "d": `sshd`, `chronyd`), and a **service** is systemd's managed unit for a daemon — how to start it, restart it if it crashes, and limit its resources. Knowing which stage failed is most of boot debugging: no GRUB menu = firmware/disk problem; kernel panic = kernel or initramfs problem; "emergency mode" = something systemd needed (often a disk in /etc/fstab) is missing.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 "Walk me through what happens when a Linux server boots" is asked at almost every company. Step through it:
 
 #### Step-by-step: Linux boot sequence

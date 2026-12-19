@@ -2,6 +2,26 @@
 
 [← Previous](03-filesystem-and-inodes.md) · [Index](README.md) · [Next →](05-text-processing-tools.md)
 
+## Start from zero: why permissions exist
+
+Linux was designed as a **multi-user** system: many people and many services share one machine. The web server must not read the database's private keys; an intern's script must not delete system files; a compromised service should be able to damage as little as possible. The kernel enforces this with a simple question asked on every file access: **who is asking, and what does this file allow them to do?**
+
+**Who is asking.** Every running process carries an identity given to it at login or service start: a **user ID** (UID, a number), a primary **group ID** (GID), and a list of extra groups. You never "log in" to a file; your *process* carries your identity, and every program it starts inherits it. `id` shows your current identity.
+
+**What the file allows.** Every file stores one owner UID, one owner GID, and three sets of three switches:
+
+- **owner (u)**: rules for the one user who owns it,
+- **group (g)**: rules for members of its group,
+- **others (o)**: rules for everyone else,
+
+and each set has **r** (read), **w** (write) and **x** (execute). That's 9 bits of permission plus 3 special bits — 12 bits stored in the inode. It's coarse but cheap: checking takes a few CPU instructions, which matters when the kernel checks permissions millions of times per second.
+
+**Office analogy:** the owner has the office key, the team (group) has a shared key to the team room, and everyone else (others) can only see the noticeboard in the corridor. Root is the building manager with a master key. The principle behind all of it is **least privilege**: give each person or service only the access it needs.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 Every file has an owner user, an owner group, and three permission sets. When a process touches a file, the kernel checks in order: **are you the owner?** use owner bits. Else **are you in the group?** use group bits. Else use **others** bits. It stops at the first match — so an owner with `---` is denied even if others have `rwx`. Root (UID 0) bypasses most checks.
 
 | Bit | Value | On a file | On a directory |

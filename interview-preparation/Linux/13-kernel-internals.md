@@ -2,6 +2,21 @@
 
 [← Previous](12-networking.md) · [Index](README.md) · [Next →](14-containers-namespaces-cgroups.md)
 
+## Start from zero: how a program asks the kernel for help
+
+The CPU itself enforces the boundary between programs and the kernel. It has a privilege mode bit: in **user mode**, instructions that touch hardware or other processes' memory are forbidden and cause a fault; in **kernel mode**, everything is allowed. Programs run in user mode. To do anything beyond pure computation, they must enter the kernel through a single, controlled door: the **system call**.
+
+1. The program (usually via a libc function like `read()`) puts a **syscall number** in a CPU register (on x86_64, `rax`; read is 0, write is 1, openat is 257) and the arguments in other registers.
+2. It executes the special `syscall` instruction. The CPU switches to kernel mode and jumps to one fixed kernel entry point — the program can't choose where it lands.
+3. The kernel looks up the number in its system call table, checks permissions and arguments, and does the work (possibly sleeping the thread while waiting for a disk or network).
+4. It puts the result (or a negative error code) in a register and returns to user mode. libc turns errors into `-1` and sets `errno`.
+
+**Interrupts** are the opposite direction: hardware tapping the CPU on the shoulder. When a network card receives a packet or a disk finishes a read, it raises an interrupt; the CPU pauses what it was doing, runs a short kernel handler, then resumes. A timer interrupt fires hundreds of times per second on every CPU; that's how the scheduler regains control from a program that never makes a system call. **Kernel threads** — processes in `[brackets]` in `ps`, like `[kworker/3:1]`, `[ksoftirqd/0]`, `[kswapd0]` — are the kernel's own workers for deferred jobs such as flushing data, reclaiming memory and processing packets.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 ## System calls up close
 
 A libc function like `read()` puts the syscall number and arguments in registers and executes the `syscall` instruction. The CPU switches to kernel mode, jumps to the kernel's entry point, which dispatches to `ksys_read` → VFS → filesystem/page cache, then returns to user mode with a result or a negative errno (libc turns it into −1 and sets `errno`: ENOENT, EACCES, EAGAIN, EINTR…). Some calls avoid the switch entirely via the **vDSO** (e.g. `clock_gettime`).

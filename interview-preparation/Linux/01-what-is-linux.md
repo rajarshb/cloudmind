@@ -2,6 +2,34 @@
 
 [← Previous](README.md) · [Index](README.md) · [Next →](02-the-shell.md)
 
+## Start from zero: what an operating system is, and why you need one
+
+A computer is a handful of physical parts: a **CPU** that executes instructions, **RAM** that holds data while the power is on, **storage** (disk or SSD) that keeps data when the power is off, and **devices** such as network cards. None of these parts knows anything about "files", "users", "programs" or "web servers". They only understand electrical signals, numbered memory addresses and numbered disk sectors.
+
+Now imagine running 200 programs on that hardware at the same time — a web server, a database, a log shipper, your SSH session. Somebody has to answer questions like:
+
+- Which program gets to use the CPU right now, and for how long?
+- Which part of RAM belongs to which program, so one program can't read another's passwords?
+- Where on the disk does "/var/log/app.log" actually live?
+- When a network packet arrives, which program is it for?
+- Is this user even allowed to delete that file?
+
+That "somebody" is the **operating system**. Its core part, the **kernel**, is the one program that runs with full control of the hardware and acts as referee, translator and security guard for every other program. Three jobs sum it up:
+
+| Job | What it means | Where you'll meet it in this guide |
+|---|---|---|
+| **Abstraction** | Turns hardware into easy concepts: sectors become files, network signals become sockets, CPU time becomes "processes" | Filesystems (ch 3, 11), networking (ch 12) |
+| **Sharing** | Splits limited hardware fairly among many programs and users | Scheduling (ch 10), memory (ch 9), cgroups (ch 14) |
+| **Protection** | Stops programs and users from harming each other or the system | Permissions (ch 4), user/kernel mode (below), security (ch 17) |
+
+**An analogy:** think of the hardware as a hotel building, programs as guests, and the kernel as hotel management. Guests never wire their own electricity or walk into the kitchen; they call the front desk ("please read this file", "send this message"). The front desk checks they are allowed, does the work, and returns the result. In Linux, "calling the front desk" is a **system call**.
+
+**Why Linux in particular?** It is free and open source, runs on everything from phones to supercomputers, and is the default operating system of cloud servers, containers and Kubernetes nodes. Practically every SRE or platform job is a Linux job, which is why every infrastructure interview has a Linux round.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 **Linux is a kernel**: the one program that runs with full control of the hardware. Everything else you think of as "Linux" — the shell, `ls`, systemd, package managers — is user-space software, mostly from the GNU project and others. A **distribution** (Ubuntu, Debian, RHEL, Rocky, Amazon Linux, Fedora, Alpine) bundles the kernel with those tools, a package manager and defaults.
 
 | Family | Examples | Package tool | Where you meet it |

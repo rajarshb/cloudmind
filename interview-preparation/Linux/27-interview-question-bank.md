@@ -1,8 +1,8 @@
 # Interview question bank
 
-[← Previous](19-interview-scenarios.md) · [Index](README.md) · [Next →](21-study-plan-and-cheat-sheet.md)
+[← Previous](26-gpu-ai-infrastructure.md) · [Index](README.md) · [Next →](28-study-plan-and-cheat-sheet.md)
 
-103 questions with detailed model answers, grouped by topic. Each one is tagged with the **minimum level** at which it is commonly asked (IC4 = SRE / Platform Engineer, IC5 = Senior, IC6 = Staff / Principal). Senior candidates are expected to answer the lower-level questions fluently and with more depth.
+131 questions with detailed model answers, grouped by topic. Each one is tagged with the **minimum level** at which it is commonly asked (IC4 = SRE / Platform Engineer, IC5 = Senior, IC6 = Staff / Principal). Senior candidates are expected to answer the lower-level questions fluently and with more depth.
 
 **How to practise:** read the question, answer it out loud (or write it down), *then* expand the answer. Interviewers grade the path of your reasoning — what you check first, what you rule out, what trade-offs you name — not just the final fact.
 
@@ -24,8 +24,15 @@
 | [Bash](#bash) | 5 |
 | [Security](#security) | 3 |
 | [Tuning](#tuning) | 2 |
+| [Memory internals](#memory-internals) | 5 |
+| [Concurrency](#concurrency) | 5 |
+| [Filesystems](#filesystems) | 4 |
+| [Firewall](#firewall) | 3 |
+| [Virtual networking](#virtual-networking) | 3 |
+| [Time](#time) | 3 |
+| [GPU/AI infra](#gpuai-infra) | 5 |
 
-By level: IC4 = 42, IC5 = 42, IC6 = 19.
+By level: IC4 = 47, IC5 = 58, IC6 = 26.
 
 ## Basics
 
@@ -780,6 +787,216 @@ Start from evidence: which resource is saturated and why. Kernel tuning helps wh
 
 </details>
 
+## Memory internals
+
+<details>
+<summary><b>104. Walk through what happens on a TLB miss on x86_64.</b> &nbsp;<code>IC5</code></summary>
+
+The MMU starts at CR3 (this process's top-level table) and uses four 9-bit slices of the virtual address to index PGD → PUD → PMD → PTE, each a 512-entry table in RAM, then adds the 12-bit offset. That is up to four dependent memory reads (partly cached by page-walk caches). A huge-page entry at PMD (2 MiB) or PUD (1 GiB) ends the walk early. If an entry is not present or the access violates permissions, the CPU raises a page fault and the kernel handles it (demand paging, CoW, swap-in) or sends SIGSEGV.
+
+</details>
+
+<details>
+<summary><b>105. mmap vs read: when would you choose each for a database or service?</b> &nbsp;<code>IC5</code></summary>
+
+read()/pread() copy from the page cache into your buffer on each call; you control caching and get clean error codes. mmap() maps page-cache pages into your address space so access is a plain load after the first fault: no syscall, no copy, memory shared between processes. Costs of mmap: page faults, page-table memory, TLB shootdowns on munmap, mmap_lock contention, SIGBUS on I/O errors or truncation, and the kernel controls eviction. Choose mmap for read-mostly, shared, random access that fits in RAM (LMDB, index files); explicit I/O with your own buffer pool when you need predictable latency and control (PostgreSQL, most OLTP engines).
+
+</details>
+
+<details>
+<summary><b>106. What is Shmem in /proc/meminfo, and why can't you drop it like cache?</b> &nbsp;<code>IC5</code></summary>
+
+Shmem is memory backing tmpfs files (/dev/shm, /run), POSIX and System V shared memory and shared anonymous mappings. Unlike clean page cache it has no backing file on disk to re-read from, so the kernel can only reclaim it by swapping. It shows as "shared" in free and is charged to the cgroup that created it. A full /dev/shm or leaked shm segments (`ipcs -m`) are a common hidden memory consumer.
+
+</details>
+
+<details>
+<summary><b>107. Explain automatic NUMA balancing and when you would turn it off.</b> &nbsp;<code>IC6</code></summary>
+
+The kernel periodically unmaps ranges of a task's memory; the next access causes a NUMA hinting fault telling the kernel which node is accessing which pages. It then migrates pages toward the accessing CPU's node or moves the task toward its memory. It helps long-running, unpinned workloads on multi-socket hosts. It costs page faults, migrations and TLB flushes, which can add latency jitter. Turn it off (`kernel.numa_balancing=0`) when workloads are already explicitly pinned with numactl, cpusets or Kubernetes Topology Manager, or when you see rising numa_pages_migrated correlated with latency spikes.
+
+</details>
+
+<details>
+<summary><b>108. A host has 64 GiB "missing": not in any process RSS, not cache. Where do you look?</b> &nbsp;<code>IC6</code></summary>
+
+Account /proc/meminfo line by line: Hugetlb (reserved huge-page pools are taken out of normal memory even if unused), Shmem (tmpfs, /dev/shm, SysV segments), SUnreclaim (kernel slab, possible leak: slabtop), PageTables (many processes mapping large regions), KernelStack, VmallocUsed, driver allocations (GPU/RDMA pinned memory, balloon drivers in VMs), and memory in other cgroups. Also compare MemTotal with installed RAM (crashkernel reservation, firmware).
+
+</details>
+
+## Concurrency
+
+<details>
+<summary><b>109. What is the difference between a PID and a TID?</b> &nbsp;<code>IC4</code></summary>
+
+Every thread is a kernel task with its own TID. The threads of one process share a thread group ID (TGID), which is what user space calls the PID; for the first thread TID = TGID. `ps -L` or `/proc/PID/task/` list TIDs; top -H shows per-thread CPU. Signals sent with kill go to the whole thread group; tgkill targets one thread.
+
+</details>
+
+<details>
+<summary><b>110. What is a futex and how does it make mutexes fast?</b> &nbsp;<code>IC5</code></summary>
+
+A futex is an integer in user memory plus a kernel wait queue keyed by its address. Locking is an atomic compare-and-swap in user space; only if it fails does the thread call futex(FUTEX_WAIT) to sleep, and the kernel checks the value is unchanged to avoid lost wake-ups. Unlock is atomic and calls FUTEX_WAKE only if the value says there are waiters. So uncontended lock/unlock never enters the kernel; contention costs syscalls and context switches, visible in strace and pidstat -w.
+
+</details>
+
+<details>
+<summary><b>111. Throughput stops scaling past 8 threads and CPU is only 40% used. How do you investigate?</b> &nbsp;<code>IC5</code></summary>
+
+Classic lock contention. Check context switches (pidstat -w: high cswch/s), off-CPU time (bcc offcputime), lock tools (perf lock contention -a -b, async-profiler lock mode, Go mutex profile), and strace -f -e futex briefly to see long FUTEX_WAIT times on the same address. Then reduce the critical section, shard the lock, use lock-free structures or per-thread data. Also rule out I/O waits, connection-pool limits and CPU throttling.
+
+</details>
+
+<details>
+<summary><b>112. Level-triggered vs edge-triggered epoll?</b> &nbsp;<code>IC5</code></summary>
+
+Level-triggered (default) reports an fd as long as it is ready (data remains), so a partial read is fine — the next epoll_wait reports it again. Edge-triggered (EPOLLET) reports only transitions (new data arrived), so the application must read or write until EAGAIN, otherwise it may never be notified again and the connection stalls. ET reduces repeated wake-ups for busy fds but is easier to get wrong.
+
+</details>
+
+<details>
+<summary><b>113. Why can't epoll make disk reads non-blocking, and how does io_uring fix it?</b> &nbsp;<code>IC6</code></summary>
+
+Regular files are always reported as ready by poll/epoll, so read() on a file whose data is not in the page cache still blocks the thread on disk I/O. Event loops work around this with thread pools (libuv, nginx aio threads). io_uring is completion-based: the app submits read/write operations for files and sockets into a shared submission ring, the kernel performs them asynchronously, and results appear in a completion ring, batching many ops per syscall (or none with SQPOLL). Caveats: newer, a frequent source of CVEs, and sometimes disabled via kernel.io_uring_disabled or seccomp.
+
+</details>
+
+## Filesystems
+
+<details>
+<summary><b>114. What are extents and why are they better than block pointers?</b> &nbsp;<code>IC5</code></summary>
+
+An extent describes a run of contiguous blocks ("logical blocks L..L+n map to physical P..P+n"). ext4 stores up to 4 extents in the inode and more in an extent tree; one extent covers up to 128 MiB with 4 KiB blocks. Compared with one pointer per block (ext2/3 indirect blocks), extents need far less metadata for large files, make allocation and lookups faster, and encourage contiguous layout. `filefrag -v` shows them.
+
+</details>
+
+<details>
+<summary><b>115. How do LVM snapshots work and what can go wrong?</b> &nbsp;<code>IC5</code></summary>
+
+Classic snapshots are copy-on-write: when an origin block is written for the first time after the snapshot, the old block is copied to the snapshot's COW area first, so the snapshot sees the old data. Problems: write amplification on the origin (about 3 I/Os per first write), and if the COW area fills to 100% the snapshot is invalidated. Thin snapshots share a pool and are cheaper, but a full thin pool blocks writes to every volume in it. Freeze the filesystem briefly (fsfreeze) for a consistent point, and remove snapshots promptly.
+
+</details>
+
+<details>
+<summary><b>116. How does LUKS let you change a disk's passphrase without re-encrypting it?</b> &nbsp;<code>IC5</code></summary>
+
+The data is encrypted with a random master key. The header stores that master key several times in keyslots, each encrypted by a key derived from a passphrase, keyfile or token via a slow KDF (argon2id in LUKS2). Changing or adding a passphrase rewrites one keyslot; the master key and data stay the same. Corollaries: back up the header (lose it and data is gone), and a leaked master key compromises the disk regardless of passphrase changes — that requires re-encryption.
+
+</details>
+
+<details>
+<summary><b>117. Explain the hard vs soft NFS mount trade-off and the symptoms of each failing.</b> &nbsp;<code>IC6</code></summary>
+
+hard: on server or network loss the client retries forever; processes block in D state, unkillable, load average climbs, and anything touching the mount (df, ls, shell prompts) hangs — but no data is silently lost, and everything resumes when the server returns. soft: after timeo×retrans the client returns EIO; applications often mishandle that, leading to truncated or corrupt files. Use hard for data you care about, tune timeo/retrans, keep NFS paths out of critical boot and monitoring paths, and use umount -f/-l to detach in emergencies.
+
+</details>
+
+## Firewall
+
+<details>
+<summary><b>118. Write the minimum safe nftables input chain for a web server.</b> &nbsp;<code>IC4</code></summary>
+
+`type filter hook input priority filter; policy drop;` then: ct state established,related accept; ct state invalid drop; iif lo accept; essential ICMP/ICMPv6 (echo, unreachable, time-exceeded, packet-too-big, neighbor discovery); tcp dport 22 from admin networks with ct state new and a rate limit; tcp dport {80,443} accept; a rate-limited log + counter at the end. Use table inet so it covers IPv4 and IPv6, test with nft -c and a timed auto-revert so you can't lock yourself out.
+
+</details>
+
+<details>
+<summary><b>119. Explain how conntrack makes NAT work for reply packets.</b> &nbsp;<code>IC5</code></summary>
+
+On the first packet of a flow, conntrack records the original tuple, the NAT rules run once, and conntrack stores the translated reply tuple. Every later packet in either direction is matched against those tuples and translated the same way without consulting NAT rules again. That is why replies are "automatically" un-NATed, why changing NAT rules doesn't affect existing flows, and why NAT gateways depend on conntrack table capacity (nf_conntrack_max) and timeouts.
+
+</details>
+
+<details>
+<summary><b>120. Traffic is being dropped somewhere by a large ruleset. How do you find the rule?</b> &nbsp;<code>IC5</code></summary>
+
+Check per-rule counters (nft list ruleset / iptables -L -n -v) before and after a test; add a log rule with a prefix; best of all, enable tracing: add a high-priority prerouting rule with meta nftrace set 1 matching the flow and run nft monitor trace (iptables: TRACE target in the raw table), which prints every chain and rule the packet hits and the final verdict. Also check conntrack (ct state invalid drops), rp_filter and the forward chain policy.
+
+</details>
+
+## Virtual networking
+
+<details>
+<summary><b>121. What is a veth pair and how is it used for containers?</b> &nbsp;<code>IC4</code></summary>
+
+A veth pair is two virtual Ethernet interfaces connected back to back: whatever enters one comes out of the other. Container runtimes create a pair, move one end into the container's network namespace as eth0, and attach the other end to a host bridge (docker0, cni0) or route to it directly. The host end shows as vethXXXX@ifN in ip link.
+
+</details>
+
+<details>
+<summary><b>122. Your VLAN interface is up with an IP but can't reach anything. What do you check?</b> &nbsp;<code>IC5</code></summary>
+
+That the switch port is a trunk allowing that VLAN ID (most common cause); that the VLAN ID matches on both sides; tags on the wire with tcpdump -e -i eth1 vlan 100; ARP replies (ip neigh); MTU (the 4-byte tag with jumbo frames); that the parent interface is up; that the 8021q module is loaded; and any firewall or rp_filter on the VLAN interface.
+
+</details>
+
+<details>
+<summary><b>123. Compare bonding modes active-backup and 802.3ad.</b> &nbsp;<code>IC5</code></summary>
+
+active-backup uses one link at a time and fails over on link loss; it needs no switch configuration, so it's the safest default. 802.3ad (LACP) negotiates an aggregate with the switch and hashes flows across members (xmit_hash_policy layer2, layer3+4…), giving more total bandwidth and failover, but needs matching switch config (port-channel or MLAG) and still limits a single flow to one link. Check /proc/net/bonding/bond0 for active slave, MII status and LACP aggregator IDs.
+
+</details>
+
+## Time
+
+<details>
+<summary><b>124. Why should timeouts use CLOCK_MONOTONIC instead of wall-clock time?</b> &nbsp;<code>IC4</code></summary>
+
+CLOCK_REALTIME can jump forwards or backwards when NTP steps the clock, an admin sets it, or (non-smeared) leap seconds occur. A timeout computed from wall time then fires far too early or never. CLOCK_MONOTONIC only moves forward at a steady rate (slewed, never stepped), so durations measured with it are correct.
+
+</details>
+
+<details>
+<summary><b>125. How does NTP compute offset, and what limits its accuracy?</b> &nbsp;<code>IC5</code></summary>
+
+With four timestamps (client send t1, server receive t2, server send t3, client receive t4): offset = ((t2 − t1) + (t3 − t4)) / 2 and delay = (t4 − t1) − (t3 − t2). The formula assumes symmetric network paths; asymmetry becomes error of up to half the round trip. Queuing jitter, oscillator drift between polls and the upstream server's error also add up. Use multiple close, low-delay sources and monitor RMS offset and root dispersion.
+
+</details>
+
+<details>
+<summary><b>126. What happened in the 2012 leap second incident, and how do fleets handle leap seconds now?</b> &nbsp;<code>IC6</code></summary>
+
+When the kernel inserted the leap second, a bug left high-resolution timers in a bad state; applications using futex waits with timeouts (Java, MySQL, Hadoop) woke up constantly and burned 100% CPU across many companies until clocks were reset or hosts rebooted. Today most large fleets smear the leap second (spread it over ~24 hours by slightly slowing clocks) so no second repeats, and never mix smeared and non-smeared sources. Leap seconds are scheduled to be abolished by 2035, but the leap flag must still be handled.
+
+</details>
+
+## GPU/AI infra
+
+<details>
+<summary><b>127. What does the "CUDA Version" in nvidia-smi mean?</b> &nbsp;<code>IC4</code></summary>
+
+It is the highest CUDA runtime version the installed driver supports, not the CUDA toolkit installed on the system or in a container. A container built against a newer CUDA than the driver supports fails to initialise (unless forward-compatibility libraries are used). Upgrading the driver raises it.
+
+</details>
+
+<details>
+<summary><b>128. How do you read nvidia-smi topo -m and why does it matter?</b> &nbsp;<code>IC5</code></summary>
+
+It shows how each GPU and NIC pair is connected: NV# (NVLink), PIX (one PCIe bridge), PXB (several bridges), PHB (via the CPU host bridge), NODE (between host bridges in one NUMA node), SYS (across sockets). It also shows each GPU's CPU and NUMA affinity. GPU↔NIC pairs should be PIX/PXB for GPUDirect RDMA; host processes should be pinned to the GPU's NUMA node. Crossing SYS cuts bandwidth and adds latency, slowing data loading and collectives.
+
+</details>
+
+<details>
+<summary><b>129. A GPU node shows Xid 79 in dmesg. What does it mean and what do you do?</b> &nbsp;<code>IC5</code></summary>
+
+Xid 79 means the GPU has fallen off the PCIe bus: the driver can no longer reach it, usually due to PCIe link, power or thermal hardware problems. Drain the node from the scheduler, collect logs (nvidia-bug-report.sh, dmesg, BMC/IPMI SEL for power or thermal events), check lspci for the device and its link status, try a full power cycle, and escalate to hardware repair if it recurs. Jobs on that node must be restarted elsewhere.
+
+</details>
+
+<details>
+<summary><b>130. Why does RDMA need unlimited memlock, and what breaks without it?</b> &nbsp;<code>IC6</code></summary>
+
+RDMA NICs access memory directly, so buffers must be registered: pinned in RAM (not swappable or movable) with their physical addresses given to the NIC. Pinned memory counts against RLIMIT_MEMLOCK. With the default small limit, ibv_reg_mr fails with ENOMEM, and NCCL or MPI either errors out or silently falls back to TCP sockets, making training much slower. Set LimitMEMLOCK=infinity for services, ulimit -l unlimited in job launchers, and the container runtime's memlock ulimit.
+
+</details>
+
+<details>
+<summary><b>131. Training on a RoCE cluster has throughput collapses under load but no errors. What do you suspect?</b> &nbsp;<code>IC6</code></summary>
+
+RoCEv2 needs a lossless or congestion-controlled Ethernet fabric. Without correctly configured PFC (priority flow control) and ECN/DCQCN on NICs and every switch, packet drops trigger go-back-N retransmissions in the RDMA transport and throughput collapses; misconfigured PFC can also cause pause storms and head-of-line blocking. Check NIC counters (out-of-sequence, retransmits, CNP/ECN marks), switch PFC/ECN counters, consistent DSCP/priority mapping, and MTU end to end.
+
+</details>
+
 ---
 
-[← Previous](19-interview-scenarios.md) · [Index](README.md) · [Next →](21-study-plan-and-cheat-sheet.md)
+[← Previous](26-gpu-ai-infrastructure.md) · [Index](README.md) · [Next →](28-study-plan-and-cheat-sheet.md)

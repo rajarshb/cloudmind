@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img"><style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}.pulse{animation:pulse 2s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style><defs></defs><rect x="0" y="0" width="720" height="230" rx="10" fill="#ffffff"/>
+<text x="20" y="20" font-size="12" font-weight="700" fill="#121212">Partition split into block groups (128 MiB each with 4 KiB blocks)</text>
+<g font-size="11" text-anchor="middle">
+<rect x="20" y="32" width="160" height="36" fill="#2e6f8e"/><text x="100" y="54" fill="#fff">Group 0</text>
+<rect x="180" y="32" width="160" height="36" fill="#3d7f9d"/><text x="260" y="54" fill="#fff">Group 1</text>
+<rect x="340" y="32" width="160" height="36" fill="#2e6f8e"/><text x="420" y="54" fill="#fff">Group 2</text>
+<rect x="500" y="32" width="200" height="36" fill="#3d7f9d"/><text x="600" y="54" fill="#fff">… Group N</text>
+<rect x="20" y="96" width="70" height="44" fill="#e3120b"/><text x="55" y="114" fill="#fff">super-</text><text x="55" y="128" fill="#fff">block</text>
+<rect x="90" y="96" width="80" height="44" fill="#c0392b"/><text x="130" y="114" fill="#fff">group</text><text x="130" y="128" fill="#fff">descriptors</text>
+<rect x="170" y="96" width="70" height="44" fill="#e3ecf0" stroke="#cfd8dc"/><text x="205" y="114" fill="#121212">block</text><text x="205" y="128" fill="#121212">bitmap</text>
+<rect x="240" y="96" width="70" height="44" fill="#e3ecf0" stroke="#cfd8dc"/><text x="275" y="114" fill="#121212">inode</text><text x="275" y="128" fill="#121212">bitmap</text>
+<rect x="310" y="96" width="110" height="44" fill="#f5d76e"/><text x="365" y="114" fill="#121212">inode table</text><text x="365" y="128" fill="#121212">(fixed count!)</text>
+<rect x="420" y="96" width="280" height="44" fill="#ffffff" stroke="#121212"/><text x="560" y="122" fill="#121212">data blocks</text>
+</g>
+<path d="M20 68 L20 96 M180 68 L700 96" stroke="#555c61" stroke-dasharray="3 3" fill="none"/>
+<g font-size="11.5" fill="#121212"><text x="20" y="168" font-weight="700">Inode → extent tree</text>
+<rect x="20" y="178" width="170" height="40" rx="4" fill="#e3ecf0"/><text x="30" y="196">inode: up to 4 extents inline</text><text x="30" y="210" fill="#555c61">more → tree of extent blocks</text>
+<rect x="230" y="178" width="140" height="40" rx="4" fill="#ffffff" stroke="#2e6f8e"/><text x="240" y="196">logical 0–32767</text><text x="240" y="210" fill="#555c61">→ phys 1081344, len 32768</text>
+<rect x="390" y="178" width="140" height="40" rx="4" fill="#ffffff" stroke="#2e6f8e"/><text x="400" y="196">logical 32768–65535</text><text x="400" y="210" fill="#555c61">→ phys 1146880, len 32768</text>
+<rect x="550" y="178" width="150" height="40" rx="4" fill="#ffffff" stroke="#2e6f8e"/><text x="560" y="196">… one extent = up to</text><text x="560" y="210" fill="#555c61">32768 blocks (128 MiB)</text></g>
+<g stroke="#2e6f8e" stroke-width="1.6" fill="none"><path d="M190 198 H228" class="flow"/><path d="M370 198 H388" class="flow"/><path d="M530 198 H548" class="flow"/></g>
+</svg>

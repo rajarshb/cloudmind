@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img"><style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}.pulse{animation:pulse 2s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style><defs></defs><rect x="0" y="0" width="720" height="300" rx="10" fill="#ffffff"/>
+<rect x="10" y="10" width="700" height="280" rx="10" fill="#e3ecf0"/><text x="24" y="32" font-size="12.5" font-weight="700" fill="#121212">Host (root network namespace)</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="30" y="190" width="170" height="86" rx="8" fill="#ffffff" stroke="#e3120b" stroke-width="2"/><text x="115" y="210" font-weight="700" fill="#e3120b">netns "red"</text><text x="115" y="230" fill="#121212">eth0 10.10.0.2/24</text><text x="115" y="248" fill="#555c61">default via 10.10.0.1</text><text x="115" y="264" fill="#555c61">own routes, ports, nft</text>
+<rect x="250" y="190" width="170" height="86" rx="8" fill="#ffffff" stroke="#2e6f8e" stroke-width="2"/><text x="335" y="210" font-weight="700" fill="#2e6f8e">netns "blue"</text><text x="335" y="230" fill="#121212">eth0 10.10.0.3/24</text><text x="335" y="248" fill="#555c61">default via 10.10.0.1</text>
+<rect x="60" y="70" width="330" height="56" rx="8" fill="#121212"/><text x="225" y="94" fill="#ffffff" font-weight="700">bridge br0 · 10.10.0.1/24</text><text x="225" y="112" fill="#ffffff" font-size="10.5">a virtual L2 switch: learns MACs (bridge fdb)</text>
+<rect x="80" y="144" width="80" height="26" rx="4" fill="#e3120b"/><text x="120" y="161" fill="#fff">veth-red</text>
+<rect x="290" y="144" width="80" height="26" rx="4" fill="#2e6f8e"/><text x="330" y="161" fill="#fff">veth-blue</text>
+<rect x="470" y="70" width="210" height="56" rx="8" fill="#ffffff" stroke="#121212"/><text x="575" y="92" fill="#121212" font-weight="700">nft masquerade</text><text x="575" y="110" fill="#555c61">10.10.0.0/24 → eth0's IP</text>
+<rect x="520" y="200" width="140" height="44" rx="8" fill="#26323a"/><text x="590" y="226" fill="#fff">eth0 → internet</text>
+</g>
+<g stroke="#121212" stroke-width="2" fill="none"><path d="M120 170 V190"/><path d="M120 144 V126"/><path d="M330 170 V190"/><path d="M330 144 V126"/><path d="M390 98 H468"/><path d="M590 126 V198"/></g>
+<g font-size="10.5" fill="#555c61"><text x="126" y="184">veth pair</text><text x="336" y="184">veth pair</text><text x="400" y="90">ip_forward=1</text></g>
+<circle r="6" fill="#f5d76e" stroke="#000" stroke-width=".5"><animateMotion dur="4.5s" repeatCount="indefinite" path="M115 230 V157 V98 H575 V222 H660"/></circle>
+</svg>

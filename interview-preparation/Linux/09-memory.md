@@ -2,11 +2,37 @@
 
 [← Previous](08-boot-systemd-logs.md) · [Index](README.md) · [Next →](10-cpu-scheduling-load.md)
 
+## Start from zero: what memory is and why it is managed this way
+
+**RAM** is a huge array of bytes, each with a numeric **address**. The CPU reads and writes RAM by address. It is fast compared with storage but small and volatile (lost at power-off). The speed gaps between the layers explain almost every memory design decision in Linux:
+
+| Where data is | Typical access time | If 1 ns were 1 second… |
+|---|---|---|
+| CPU L1 cache | ~1 ns | 1 second |
+| RAM | ~100 ns | under 2 minutes |
+| NVMe SSD read | ~20–100 µs | 6 hours to a day |
+| Spinning disk seek | ~5–10 ms | 2 to 4 months |
+| Network round trip across a region | ~1 ms in-AZ … 70 ms cross-country | 12 days … 2 years |
+
+Two consequences follow. First, **keeping disk data in RAM is enormously valuable**, so Linux uses every spare byte of RAM as a cache of file contents (the **page cache**) — which is why "free" memory looks low on a healthy server. Second, **running out of RAM and falling back to disk (swap) is enormously expensive**, which is why memory pressure turns a fast server into a crawling one.
+
+### Why programs don't use physical addresses directly
+
+If every program used real RAM addresses, three things would go wrong: programs could read or overwrite each other's memory (no security); each program would need to know in advance which free addresses it may use (impossible when programs come and go); and a program needing 1 GB in one piece might not find a contiguous 1 GB gap even if enough total memory is free.
+
+**Virtual memory** solves all three. Each process gets its own private, imaginary address space starting near zero. The kernel cuts memory into fixed-size **pages** (4 KiB) and keeps, for each process, a table that maps each virtual page to some physical page (a "frame") anywhere in RAM — or to nothing yet. The CPU's memory management unit (MMU) translates every address through that table in hardware. So two processes can both use address 0x400000 and get completely different physical memory, a program's memory can be scattered all over RAM while looking contiguous to the program, and pages can be given out only when actually touched. Chapter 20 shows the translation machinery in detail.
+
+**Swap** is disk space where the kernel can park memory pages that haven't been used for a while, freeing RAM for something more useful. A little swap use is fine; constant moving of pages in and out ("thrashing") makes everything slow because every access to a swapped-out page becomes a disk read.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 ## Virtual memory
 
 Every process thinks it has a huge private address space (128 TiB on x86_64). The kernel maps **pages** (4 KiB, or 2 MiB/1 GiB huge pages) of that virtual space onto physical RAM using **page tables**; the CPU's MMU translates addresses on every access, caching translations in the **TLB**. A page is only given physical RAM when first touched (**demand paging**). Touching an unmapped page causes a **page fault**: *minor* if the kernel can satisfy it from RAM (zero page, page cache, CoW), *major* if it must read from disk (slow — watch `majflt`).
 
-<p align="center"><img src="assets/05-virtual-memory-mapping.svg" alt="Virtual to physical memory mapping" width="760"></p>
+<p align="center"><img src="assets/07-virtual-memory-mapping.svg" alt="Virtual to physical memory mapping" width="760"></p>
 
 *Figure: Both processes map the same physical libc pages (that's why RSS double-counts). The "reserved, untouched" region counts toward VSZ but uses no RAM. Spare RAM holds the page cache.*
 

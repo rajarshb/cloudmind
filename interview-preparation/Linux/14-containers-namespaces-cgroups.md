@@ -2,9 +2,25 @@
 
 [← Previous](13-kernel-internals.md) · [Index](README.md) · [Next →](15-troubleshooting-methodology.md)
 
+## Start from zero: what problem containers solve
+
+Before containers, deploying an application meant installing it directly on a server, alongside everything else. App A needed Python 3.8 and app B needed 3.12; one service's memory leak took down its neighbours; "it worked on my laptop" broke on the server because of a different library version. The usual fix was one **virtual machine** per app — strong isolation, but each VM boots its own kernel and uses gigabytes of RAM.
+
+A **container** is a lighter answer: an ordinary Linux process that the kernel has wrapped in three restrictions:
+
+- **Its own view of the system (namespaces).** It sees only its own processes, its own network interfaces and ports, its own hostname, its own filesystem tree. It's like giving the process glasses that only show its own room.
+- **A resource budget (cgroups).** At most 2 CPUs, 4 GiB of memory, 500 processes. Exceed the memory budget and only this container's process is killed.
+- **Its own files (an image).** The application with exactly the libraries it needs, packaged as layers of a filesystem, so the same image runs identically on a laptop and in production.
+
+Because there is no second kernel, a container starts in milliseconds and adds almost no overhead. The trade-off: all containers share the host's kernel, so isolation is weaker than a VM's. Everything Docker and Kubernetes do at the node level is built from the kernel features in this chapter.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 A container is not a VM. It's an ordinary process with three kernel features applied: **namespaces** (what it can see), **cgroups** (how much it can use) and a separate **root filesystem** (usually an overlayfs of image layers), plus security restrictions (capabilities, seccomp, LSM). There's one shared kernel — which is why a kernel exploit can escape a container, and why `uname -r` inside shows the host kernel.
 
-<p align="center"><img src="assets/10-containers-vs-vms.svg" alt="Container vs VM" width="760"></p>
+<p align="center"><img src="assets/15-containers-vs-vms.svg" alt="Container vs VM" width="760"></p>
 
 | Namespace | Isolates | Effect inside |
 |---|---|---|

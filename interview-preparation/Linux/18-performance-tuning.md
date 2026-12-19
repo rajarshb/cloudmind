@@ -2,6 +2,18 @@
 
 [← Previous](17-security.md) · [Index](README.md) · [Next →](19-interview-scenarios.md)
 
+## Start from zero: what "tuning" actually changes
+
+The kernel has thousands of adjustable settings (**tunables** or **sysctls**): queue lengths, buffer sizes, timeouts, memory thresholds. Each one is exposed as a file under `/proc/sys/`, and the dotted name maps to the path: `net.core.somaxconn` is `/proc/sys/net/core/somaxconn`. Reading the file shows the current value; writing it changes the running kernel immediately, until the next reboot. Files in `/etc/sysctl.d/` are re-applied at every boot.
+
+Separately, each process has **resource limits** (*rlimits*): maximum open files, processes, locked memory, core-file size. Each limit has a **soft** value (what is enforced now; the process may raise it) and a **hard** value (the ceiling; only root can raise it). Children inherit their parent's limits, which is why where you set them (shell, PAM, systemd unit, container runtime) matters so much.
+
+Defaults are conservative because they must work on a Raspberry Pi and a 2 TB server alike. Tuning means adapting them to your workload — but only after measurement shows a specific limit is being hit.
+
+## Hands-on and in depth
+
+With the concepts in place, the rest of this chapter shows the commands, how to read their output, and what interviewers ask.
+
 ## File descriptor limits — three levels
 
 1. **System-wide**: `fs.file-max` / `fs.nr_open` (per-process ceiling). Usage: `cat /proc/sys/fs/file-nr`.
