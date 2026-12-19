@@ -2,6 +2,12 @@
 
 # 8.8 Services: the virtual-IP abstraction
 
+<p align="center">
+  <img src="../assets/service_load_balancing.svg" alt="Animated Service load balancing with DNAT to one of three pods" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> How a Service load-balances: the ClusterIP is a fake address</sub></p>
+
+
 ## Understanding Services in depth (plain English)
 
 **The problem:** Pods are disposable and their IPs change. Pod A cannot hard-code Pod B's IP, and when you have 3 replicas of B, A needs one address that spreads load across them.

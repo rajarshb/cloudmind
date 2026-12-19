@@ -2,6 +2,17 @@
 
 # 7.6 Autoscaling scenarios & tuning cheatsheet
 
+**Diagram: CPU utilization during a scale-out (illustrative)**
+
+```mermaid
+xychart-beta
+    title "CPU utilization % over time (target 60). Replicas: 3,3,5,5,5,5,4,3,3"
+    x-axis [t0, t1, t2, t3, t4, t5, t6, t7, t8]
+    y-axis "CPU %" 0 --> 100
+    line [30, 90, 85, 60, 58, 55, 40, 30, 30]
+```
+
+
 **How to read the table:** each row is a symptom you will meet, paired with the usual root cause. When HPA shows `<unknown>`, it means "I can't read the metric": almost always metrics-server is down or the Pod lacks a CPU request.
 
 | Symptom | Cause / fix |

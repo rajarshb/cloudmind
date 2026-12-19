@@ -2,6 +2,20 @@
 
 # 5.4 Resource model: requests, limits, allocatable
 
+**Diagram: Where a node's CPU goes (illustrative 16-CPU node)**
+
+```mermaid
+sankey-beta
+
+Node capacity 16 CPU,System and kube reserved,2
+Node capacity 16 CPU,Allocatable,14
+Allocatable,Requested by Pods,10
+Allocatable,Free for scheduling,4
+Requested by Pods,Actually used,6
+Requested by Pods,Idle but reserved,4
+```
+
+
 ## Understanding requests and limits (plain English)
 
 **The two numbers you set per container, for CPU and memory:**

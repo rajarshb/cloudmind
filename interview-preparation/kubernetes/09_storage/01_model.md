@@ -2,6 +2,12 @@
 
 # 9.1 Model
 
+<p align="center">
+  <img src="../assets/pv_pvc_sc.svg" alt="Animated dynamic storage provisioning from PVC to cloud disk" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Dynamic storage: from a claim to a real disk</sub></p>
+
+
 ## Understanding PV, PVC and StorageClass (plain English)
 
 Three objects, three roles:

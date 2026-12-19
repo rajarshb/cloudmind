@@ -2,6 +2,12 @@
 
 # 5.5 QoS classes & eviction order
 
+<p align="center">
+  <img src="../assets/qos_ladder.svg" alt="QoS classes and eviction order" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> QoS classes: who is evicted first when a node runs out of memory?</sub></p>
+
+
 ## Understanding QoS classes (plain English)
 
 **The situation:** a node is running out of memory. Someone must go. Kubernetes decides *who* using a label it computes for every Pod: its **QoS (Quality of Service) class**, derived only from how you set requests and limits.

@@ -2,6 +2,21 @@
 
 # 11.2 The universal troubleshooting method
 
+**Diagram: Incident response flow**
+
+```mermaid
+flowchart TD
+  A["Alert fires"] --> B["Acknowledge and declare severity"]
+  B --> C["Assign roles: incident commander, ops lead, comms"]
+  C --> D["Mitigate first: rollback, scale, failover, shed load"]
+  D --> E{"User impact stopped?"}
+  E -->|"no"| D
+  E -->|"yes"| F["Find the root cause"]
+  F --> G["Blameless postmortem with action items"]
+  G --> H["Fix, test, track to completion"]
+```
+
+
 **In plain English:** under pressure people jump to guesses. A calm method beats cleverness:
 1. **Define** the problem precisely: what is broken, for whom, since when, how bad, and *what changed* recently (deploys, config, certificates, traffic, infrastructure). Most incidents follow a change.
 2. **Walk the layers** from the user inward: DNS → load balancer → Ingress/Gateway → Service → Endpoints → Pod → container → app → its dependencies → node → network → control plane → cloud.

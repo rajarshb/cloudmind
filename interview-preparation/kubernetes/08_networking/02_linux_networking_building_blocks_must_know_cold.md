@@ -2,6 +2,18 @@
 
 # 8.2 Linux networking building blocks (must know cold)
 
+**Diagram: Where packets pass through netfilter (iptables / nftables)**
+
+```mermaid
+flowchart LR
+  IN["Packet arrives<br/>NIC or veth"] --> PRE["PREROUTING<br/>DNAT: Service rewrite"]
+  PRE --> RT{"For this node?"}
+  RT -->|"yes"| INPUT["INPUT filter"] --> LOCAL["Local process"]
+  RT -->|"no: forward to a Pod or node"| FWD["FORWARD filter<br/>NetworkPolicy"] --> POST["POSTROUTING<br/>SNAT / MASQUERADE"] --> OUT["Leaves via NIC or veth"]
+  LOCAL --> OUTPUT["OUTPUT"] --> POST
+```
+
+
 ## The building blocks explained from scratch
 
 Everything in Kubernetes networking is made from a few Linux features. Learn each with an analogy.

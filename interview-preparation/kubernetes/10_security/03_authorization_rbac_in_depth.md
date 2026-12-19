@@ -2,6 +2,32 @@
 
 # 10.3 Authorization: RBAC in depth
 
+<p align="center">
+  <img src="../assets/rbac_building.svg" alt="RBAC subjects, bindings, roles and scope" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> RBAC: who (subject) gets which job description (role) where (scope)</sub></p>
+
+
+**Diagram: Who can do what? A request through RBAC**
+
+```mermaid
+sequenceDiagram
+  participant U as ci ServiceAccount
+  participant API as kube-apiserver
+  participant R as RBAC authorizer
+  U->>API: GET pods in namespace dev
+  API->>API: authenticate: who is this?
+  API->>R: may ci list pods in dev?
+  R->>R: any RoleBinding or ClusterRoleBinding grants it?
+  R-->>API: yes via Role pod-reader
+  API-->>U: 200 OK and the Pod list
+  U->>API: GET pods in namespace prod
+  API->>R: may ci list pods in prod?
+  R-->>API: no binding found
+  API-->>U: 403 Forbidden
+```
+
+
 ## Understanding RBAC from zero (plain English)
 
 **RBAC = Role-Based Access Control.** After the API server knows *who* you are, RBAC decides *what you may do*. It's built from four objects.

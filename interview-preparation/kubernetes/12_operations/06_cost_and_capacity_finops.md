@@ -2,6 +2,22 @@
 
 # 12.6 Cost & capacity (FinOps)
 
+**Diagram: Handling a spot instance interruption**
+
+```mermaid
+sequenceDiagram
+  participant Cloud
+  participant NTH as Node termination handler
+  participant K as Kubernetes
+  participant P as Pods
+  Cloud->>NTH: spot interruption notice about 2 minutes
+  NTH->>K: cordon and drain the node
+  K->>P: graceful termination, PDB honored
+  K->>K: scheduler places replacements elsewhere
+  Cloud->>Cloud: node is reclaimed
+```
+
+
 **In plain English (FinOps):** cloud bills are mostly **nodes** and **data transfer**. Levers: **right-size requests** (over-requested Pods waste nodes), use **spot instances** for fault-tolerant work, let **Karpenter** consolidate nodes, **scale non-production to zero** after hours, avoid costly **cross-zone traffic**, trim **log/metric volume**, and watch idle disks and NAT gateway charges.
 **Capacity planning rule of thumb:** to survive the loss of one of three availability zones, each zone should run at **no more than ~66%** utilization (so the other two can absorb the third's load). Don't rely on the autoscaler *during* a failure: provision headroom beforehand ("static stability").
 

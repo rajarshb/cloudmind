@@ -27,6 +27,24 @@ flowchart LR
 - **Metrics of success**: deploy frequency, lead time, change-fail rate, MTTR (DORA), developer NPS, % on golden path, cost per service.
 
 ## D2. Design multi-region active-active for a stateless web tier + stateful DB.
+
+**Diagram: Surviving an availability zone failure**
+
+```mermaid
+sequenceDiagram
+  participant U as Users
+  participant LB as Load balancer
+  participant A as AZ-a (down)
+  participant B as AZ-b
+  participant C as AZ-c
+  U->>LB: requests
+  LB->>A: health check fails
+  Note over LB,A: AZ-a removed from rotation
+  LB->>B: traffic
+  LB->>C: traffic
+  Note over B,C: pre-provisioned headroom absorbs the load (static stability)
+```
+
 Global LB/GeoDNS → regional clusters (≥3 AZ) each fully independent; per-region data plane; DB: multi-region strongly-consistent (Spanner/Cockroach) or single-writer w/ async replicas + region-affinity (Aurora Global) → define RPO/RTO; session state externalized; idempotent APIs; **region evacuation runbook** (drain via weights); capacity N+1 regions; chaos testing; config/secrets replicated; image registry replicated; GitOps per cluster with progressive regional rollout (canary region first, bake time).
 
 ## D3. Design the autoscaling architecture for spiky traffic (10× in 60 s).
@@ -52,6 +70,16 @@ Central vault (Vault/cloud SM) w/ per-service identity via **SPIFFE / workload i
 Ring-based fleet rollout (canary → internal → low-risk → prod rings), automated pre-checks (API deprecations, add-on compat), conformance + synthetic tests, SLO gates to auto-pause, node replacement with surge & PDB-aware drains, version-skew policy, blue/green node pools, Cluster API/Managed upgrade orchestration, rollback = pool-level (control plane can't be downgraded; so test thoroughly & keep rollback by shifting traffic to old cluster), comms & maintenance calendars.
 
 ## D6. Design a CI/CD + progressive delivery system with automatic rollback.
+
+**Diagram: CI/CD with progressive delivery**
+
+```mermaid
+flowchart LR
+  C["Commit"] --> B["Build and unit test"] --> S["Scan, SBOM, sign image"] --> P["Push image by digest"] --> U["Update config repo"] --> A["Argo CD syncs staging"] --> T["Smoke tests and SLO checks"] --> R["Progressive prod rollout<br/>5, 25, 100 percent"]
+  R -->|"metrics bad"| RB["Automatic rollback"]
+  R -->|"healthy"| DONE["Release complete"]
+```
+
 Build once → sign → promote same digest through envs; GitOps; Argo Rollouts: canary steps (1 %→5 %→25 %→100 %) with Prometheus analysis (error rate, latency SLO, business KPIs), auto-abort/rollback; feature flags for decoupled release; DB expand/contract; per-region waves; change tracking & annotations on dashboards; freeze policies; audit.
 
 ## D7. Design observability for 10k pods with cost control.

@@ -2,6 +2,21 @@
 
 # 5.2 Secrets
 
+**Diagram: Encryption at rest with a KMS (envelope encryption)**
+
+```mermaid
+sequenceDiagram
+  participant API as kube-apiserver
+  participant KMS as KMS provider
+  participant E as etcd
+  API->>KMS: ask for a data key (DEK)
+  KMS-->>API: DEK plus the DEK encrypted by the master key
+  API->>API: encrypt the Secret with the DEK
+  API->>E: store ciphertext and encrypted DEK
+  Note over E: a stolen etcd disk or backup shows only ciphertext
+```
+
+
 ## Understanding Secrets (plain English)
 
 **What is a Secret?** The same idea as a ConfigMap but for **sensitive** data: passwords, API keys, TLS certificates, registry credentials. Kubernetes treats Secrets slightly more carefully (separate RBAC, mounted from memory, not printed by `describe`).

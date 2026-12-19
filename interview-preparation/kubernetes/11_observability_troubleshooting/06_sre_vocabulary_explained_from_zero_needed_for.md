@@ -2,6 +2,19 @@
 
 # SRE vocabulary explained from zero (needed for interviews)
 
+**Diagram: SLI, SLO, error budget and what you do with it**
+
+```mermaid
+flowchart LR
+  SLI["SLI: what you measure<br/>e.g. percent of requests OK under 300 ms"] --> SLO["SLO: your target<br/>e.g. 99.9 percent over 30 days"]
+  SLO --> EB["Error budget = 100 minus SLO<br/>about 43 minutes per 30 days"]
+  EB --> POL{"Budget left?"}
+  POL -->|"yes"| GO["Ship faster, take risks"]
+  POL -->|"no"| FREEZE["Freeze risky changes<br/>invest in reliability"]
+  SLA["SLA: customer contract with penalties<br/>looser than the SLO"] -.-> SLO
+```
+
+
 | Term | Plain English | Example |
 |---|---|---|
 | **SLI** (Service Level Indicator) | A **measurement** of how well the service is doing | "% of requests answered successfully in under 300 ms" |

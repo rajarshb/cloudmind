@@ -2,6 +2,24 @@
 
 # 8.11 Ingress vs Gateway API
 
+**Diagram: How cert-manager gets a TLS certificate**
+
+```mermaid
+sequenceDiagram
+  participant G as Gateway or Ingress
+  participant CM as cert-manager
+  participant LE as Lets Encrypt ACME
+  participant CH as DNS or HTTP challenge
+  G->>CM: Certificate for app.example.com
+  CM->>LE: order a certificate
+  LE-->>CM: prove you own the domain
+  CM->>CH: publish the challenge answer
+  LE->>CH: verify it
+  LE-->>CM: signed certificate
+  CM->>G: store in a Secret and renew before expiry
+```
+
+
 ## Understanding Ingress and Gateway API (plain English)
 
 **The problem:** a `type: LoadBalancer` Service gives **one** cloud load balancer per Service (costly: 50 services = 50 load balancers), and it works at **layer 4** (just IP and port). Web apps want **layer 7** routing: `shop.example.com/api` → API service, `shop.example.com/` → website, with TLS certificates, redirects, and so on, through **one** entry point.

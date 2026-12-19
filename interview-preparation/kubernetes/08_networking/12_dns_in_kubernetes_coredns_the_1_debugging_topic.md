@@ -72,6 +72,12 @@ flowchart LR
 
 ## The `ndots:5` trap (huge latency/QPS amplifier)
 
+<p align="center">
+  <img src="../assets/dns_ndots.svg" alt="Animated DNS lookups multiplying because of ndots 5" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> One lookup becomes ~10 DNS queries: the ndots:5 trap</sub></p>
+
+
 **Diagram: ndots 5 search-domain amplification**
 
 ```mermaid

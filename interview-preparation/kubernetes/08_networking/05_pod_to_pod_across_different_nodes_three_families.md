@@ -2,6 +2,12 @@
 
 # 8.5 Pod-to-Pod across DIFFERENT nodes: three families
 
+<p align="center">
+  <img src="../assets/vxlan_cross_node.svg" alt="Animated cross-node packet wrapped in a VXLAN envelope" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Pod → Pod across nodes with an overlay (VXLAN)</sub></p>
+
+
 ## Understanding cross-node networking (plain English)
 
 **The challenge:** Pod A (`10.244.1.2`, on Node 1) sends to Pod B (`10.244.2.5`, on Node 2). The physical network between the nodes knows the **node** addresses (`10.0.0.11`, `10.0.0.12`) but has **never heard of** `10.244.x.x`. How does the packet get there? There are three families of answers.

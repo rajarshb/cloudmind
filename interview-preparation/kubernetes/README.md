@@ -2,7 +2,7 @@
 
 A complete, beginner-first Kubernetes guide: Linux and container fundamentals, Docker, Kubernetes internals, networking (veth, CNI, kube-proxy, DNS), security, autoscaling, operations, and interview preparation for Senior SRE / Platform / Principal roles.
 
-Every section opens with a plain-English explanation (what it is, the problem it solves, how it works, an analogy, common mistakes) before the technical detail. Diagrams are written in Mermaid and render directly on GitHub. **Read the files in order**; each file links to the next one at the bottom.
+Every section opens with a plain-English explanation (what it is, the problem it solves, how it works, an analogy, common mistakes) before the technical detail. Diagrams are written in Mermaid, and 23 hand-drawn SVG figures (16 animated) live in `assets/`; both render directly on GitHub. **Read the files in order**; each file links to the next one at the bottom.
 
 ---
 
@@ -12,7 +12,7 @@ Every section opens with a plain-English explanation (what it is, the problem it
 - **Interview questions**: Interview content here is built from the *recurring themes* that Senior SRE / Platform / Principal loops ask (Google, Amazon, Microsoft, Meta, Netflix, Uber, Airbnb, Stripe, Datadog, Cloudflare, etc.). I cannot verify which exact question came from which company's loop, and nobody can honestly guarantee that. Treat them as *the topic space* that is tested, with correct answers. Do not trust any source that claims a "leaked list".
 - **Versions**: This guide was written in December 2026. At that time upstream Kubernetes 1.37 was the latest stable minor I could confirm, and 1.38 was scheduled for 16 Dec 2026 (check whether it has shipped). Kubernetes ships about 3 minors per year and supports the **latest 3 minors** (roughly 14 months of patch support). Feature gates graduate (alpha, beta, GA) every release, so items marked **[verify]** should be checked against `kubernetes.io/docs` and the CHANGELOG for *your* version.
 - **Commands**: All commands are real, standard commands. Outputs are illustrative.
-- **Diagrams**: Every major concept has a **Mermaid** diagram (caption starts with **Diagram:**) plus, in most places, an ASCII version that renders anywhere. Mermaid renders on GitHub, GitLab, Obsidian, and VS Code with a Mermaid Markdown extension. See the Diagram Index at the end.
+- **Diagrams**: Every major concept has a Mermaid diagram (caption starts with **Diagram:**). In addition, **23 hand-drawn SVG figures** (16 of them animated: packets flowing, pods scaling, rollouts, DNS lookups) sit next to the concepts they explain. They are stored in `assets/` and render directly on GitHub, GitLab and VS Code. Mermaid needs GitHub, GitLab, Obsidian or a Mermaid extension. See the Figure and Diagram Index at the end.
 
 ### How to study (suggested 12-week plan)
 | Week | Focus | Hands-on |

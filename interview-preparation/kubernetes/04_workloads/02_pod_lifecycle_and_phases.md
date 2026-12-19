@@ -67,6 +67,28 @@ stateDiagram-v2
 
 ## Graceful termination: the exact sequence (frequent interview question)
 
+<p align="center">
+  <img src="../assets/graceful_shutdown.svg" alt="Timeline: endpoint removal races SIGTERM; preStop sleep fixes it" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Graceful shutdown: why you need a preStop sleep</sub></p>
+
+
+**Diagram: The grace period as a timeline (illustrative)**
+
+```mermaid
+gantt
+    title What happens in the 30 s grace period
+    dateFormat X
+    axisFormat %S
+    section Service side
+    Endpoint removal propagates         :crit, a1, 0, 8
+    section Kubelet side
+    preStop sleep 10                    :a2, 0, 10
+    SIGTERM then app drains requests    :a3, 10, 20
+    SIGKILL if still running            :crit, a4, 30, 1
+```
+
+
 ## Understanding graceful shutdown (plain English)
 
 **The situation:** a Pod must stop (rolling update, scale-down, node drain, you deleted it). We want in-progress requests to finish and no new ones to arrive.

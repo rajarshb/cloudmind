@@ -4,6 +4,12 @@
 
 ## 2.3.1 etcd
 
+<p align="center">
+  <img src="../assets/raft_replication.svg" alt="Animated etcd write: leader, followers, majority commit" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> etcd write path: majority (quorum) before 'committed'</sub></p>
+
+
 **In plain English:** etcd is the cluster's **database** and its single source of truth. It stores every object (Pods, Services, Secrets, ConfigMaps, ...) as key-value pairs: key `/registry/pods/default/web-1`, value = the Pod's data.
 
 > **Analogy: the official ledger of a company.** If the ledger is lost, the company no longer knows who owns what. If two copies disagree, chaos. So the ledger must be *safe* and *consistent*.
@@ -114,6 +120,12 @@ Responsibilities: REST API (resources under `/api/v1` (core) and `/apis/<group>/
 - **Server-Side Apply (SSA)**: field-level ownership tracking (`managedFields`) so multiple controllers/tools can own different fields; conflicts reported explicitly.
 
 ## 2.3.3 kube-scheduler
+
+<p align="center">
+  <img src="../assets/scheduler_funnel.svg" alt="Animated scheduler: filter nodes, score nodes, bind the pod" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> How the scheduler picks a node: FILTER then SCORE</sub></p>
+
 
 **In plain English:** the scheduler decides **which node each new Pod runs on**. It does *not* start the Pod. It only writes "this Pod → node X" into the Pod's record. The kubelet on node X then does the work.
 

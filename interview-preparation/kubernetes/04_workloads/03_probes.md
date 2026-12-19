@@ -2,6 +2,12 @@
 
 # 4.3 Probes
 
+<p align="center">
+  <img src="../assets/probes_timeline.svg" alt="Startup, readiness and liveness probes on a timeline" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Startup, readiness and liveness probes on a timeline</sub></p>
+
+
 ## Understanding probes (plain English)
 
 **The problem:** "Container is running" does not mean "the app works." A web server might be deadlocked, still loading data, or temporarily overloaded. Kubernetes cannot know unless you tell it *how to ask the app whether it is healthy*. That "question" is a **probe**: the kubelet periodically runs an HTTP request, TCP connection, command, or gRPC call and acts on the result.

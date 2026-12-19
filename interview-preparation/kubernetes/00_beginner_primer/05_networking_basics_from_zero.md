@@ -2,6 +2,75 @@
 
 # 0.5 Networking basics from zero
 
+<p align="center">
+  <img src="../assets/cidr_blocks.svg" alt="CIDR blocks: pod CIDR split into per-node /24 ranges" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> CIDR in pictures: how the cluster slices its IP address space</sub></p>
+
+
+**Diagram: TCP handshake, TLS, then HTTP**
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: SYN
+  S-->>C: SYN-ACK
+  C->>S: ACK
+  Note over C,S: TCP connection established
+  C->>S: TLS ClientHello
+  S-->>C: ServerHello and certificate
+  C->>S: key exchange and Finished
+  S-->>C: Finished
+  Note over C,S: encrypted channel
+  C->>S: HTTP GET /
+  S-->>C: 200 OK
+```
+
+
+**Diagram: How DNS finds an address (recursive resolution)**
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant R as Resolver
+  participant Root as Root server
+  participant TLD as .com server
+  participant Auth as Authoritative server
+  App->>R: shop.example.com ?
+  R->>Root: who handles .com ?
+  Root-->>R: ask the .com servers
+  R->>TLD: who handles example.com ?
+  TLD-->>R: ask ns1.example.com
+  R->>Auth: IP of shop.example.com ?
+  Auth-->>R: 203.0.113.10 with TTL 300 s
+  R-->>App: 203.0.113.10 and cache it for the TTL
+```
+
+
+**Diagram: NAT: why replies find their way back**
+
+```mermaid
+flowchart LR
+  A["Pod 10.244.1.2<br/>private address"] -->|"src 10.244.1.2"| NAT["Node or NAT gateway<br/>SNAT rewrites source to 203.0.113.5"]
+  NAT -->|"src 203.0.113.5"| NET["Server on the internet"]
+  NET -.->|"reply to 203.0.113.5"| NAT
+  NAT -.->|"conntrack maps it back to 10.244.1.2"| A
+```
+
+
+**Diagram: Layers: what L4 and L7 mean**
+
+```mermaid
+flowchart TB
+  L7["Layer 7: HTTP, gRPC, DNS<br/>paths, headers, hostnames<br/>Ingress, Gateway, service mesh"]
+  L4["Layer 4: TCP and UDP<br/>IP address + port<br/>Service, NodePort, NLB"]
+  L3["Layer 3: IP<br/>routing, Pod IPs, NAT, NetworkPolicy"]
+  L2["Layer 2: Ethernet and MAC<br/>bridge, veth, VXLAN"]
+  L7 --> L4 --> L3 --> L2
+```
+
+
 Kubernetes networking (Part 8) is the hardest topic for beginners because it assumes this vocabulary. Learn it here once.
 
 ## IP address

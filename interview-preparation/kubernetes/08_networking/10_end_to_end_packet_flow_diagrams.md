@@ -2,6 +2,12 @@
 
 # 8.10 End-to-end packet flow diagrams
 
+<p align="center">
+  <img src="../assets/request_journey.svg" alt="Animated journey of a request from browser to database with failure points" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> The whole journey of one request, from browser to database</sub></p>
+
+
 **How to use these flows:** read them as *stories of one request*. Each arrow is a real step. In an interview you can be asked to "walk me through what happens when pod A calls service B"; the best answer follows Flow 1: DNS → ClusterIP → DNAT in the kernel → routing or tunnel → destination node → Pod → reply path undone by conntrack.
 
 

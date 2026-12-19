@@ -2,6 +2,12 @@
 
 # 7.1 HPA (Horizontal Pod Autoscaler), `autoscaling/v2`
 
+<p align="center">
+  <img src="../assets/hpa_and_node_scaling.svg" alt="Animated autoscaling: HPA adds pods, node autoscaler adds a node" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Autoscaling: HPA adds Pods, a node autoscaler adds a node</sub></p>
+
+
 ## Understanding the HPA (plain English)
 
 **What it does:** every 15 seconds the Horizontal Pod Autoscaler looks at a metric (e.g., average CPU use across Pods) and adjusts the Deployment's `replicas` to keep that metric near your target.

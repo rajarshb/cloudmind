@@ -2,6 +2,29 @@
 
 # 1.6 Docker essentials (hands-on)
 
+**Diagram: What happens on docker run**
+
+```mermaid
+sequenceDiagram
+  participant U as You
+  participant CLI as docker CLI
+  participant D as dockerd
+  participant C as containerd
+  participant R as runc
+  participant K as Linux kernel
+  U->>CLI: docker run -p 8080:8000 hello:1.0
+  CLI->>D: API request
+  D->>C: create container
+  C->>C: pull image if missing, prepare overlay rootfs
+  C->>R: start with the OCI runtime spec
+  R->>K: create namespaces and cgroups, exec the process
+  K-->>R: process running
+  R-->>C: runc exits, container keeps running
+  D->>K: publish port 8080 with an iptables DNAT rule
+  D-->>CLI: container ID
+```
+
+
 ## Understanding Docker (plain English)
 
 **Docker** is a toolset to **build** images, **ship** them via registries, and **run** containers. As a Kubernetes engineer you mostly need to understand the *build* part (Dockerfile) and be able to run a container locally to debug.

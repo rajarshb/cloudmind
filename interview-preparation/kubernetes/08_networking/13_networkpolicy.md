@@ -2,6 +2,12 @@
 
 # 8.13 NetworkPolicy
 
+<p align="center">
+  <img src="../assets/network_policy.svg" alt="Animated NetworkPolicy allowing and dropping traffic" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> NetworkPolicy: a firewall for Pods (allow-list)</sub></p>
+
+
 ## Understanding NetworkPolicy (plain English)
 
 **The default is wide open.** In Kubernetes, *any Pod can talk to any other Pod* in the cluster. For security you want "the frontend may talk to the API, the API to the database, and nothing else." **NetworkPolicy** objects are **firewall rules for Pods**.

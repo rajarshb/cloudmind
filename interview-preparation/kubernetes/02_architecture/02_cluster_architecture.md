@@ -2,6 +2,18 @@
 
 # 2.2 Cluster architecture
 
+<p align="center">
+  <img src="../assets/k8s_big_picture.svg" alt="Kubernetes in one picture: control plane, worker nodes, objects and add-ons" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> Kubernetes in one picture</sub></p>
+
+
+<p align="center">
+  <img src="../assets/kubectl_apply_flow.svg" alt="Animated walk through kubectl apply across the control plane and a worker node" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> What happens after `kubectl apply -f deployment.yaml`</sub></p>
+
+
 ## Understanding the architecture (plain English)
 
 A Kubernetes **cluster** is a group of machines split into two roles:

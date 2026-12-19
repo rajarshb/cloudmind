@@ -2,6 +2,17 @@
 
 # 12.1 Cluster upgrades (the safest procedure)
 
+**Diagram: Version skew and upgrade order**
+
+```mermaid
+flowchart LR
+  KC["kubectl<br/>within 1 minor of the apiserver"] --> API["kube-apiserver 1.N"]
+  API --> KL["kubelet<br/>up to 3 minors older, never newer"]
+  KL --> KP["kube-proxy<br/>same rule as kubelet"]
+  O1["1 Control plane<br/>one minor at a time"] --> O2["2 Nodes"] --> O3["3 Add-ons"]
+```
+
+
 **Why upgrades are a big deal:** Kubernetes ships a new minor version about **three times a year** and supports only the latest **three**. Staying current is necessary for security fixes, but each upgrade can remove old APIs or change behavior.
 
 **Rules to remember:** upgrade **one minor version at a time** (never skip), **control plane first, then nodes**, and keep the **version skew** within the supported limits (nodes may lag the control plane by a few minors, but never be newer).

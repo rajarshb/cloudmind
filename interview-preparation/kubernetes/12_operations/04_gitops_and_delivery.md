@@ -2,6 +2,25 @@
 
 # 12.4 GitOps & delivery
 
+**Diagram: GitOps as a git history**
+
+```mermaid
+gitGraph
+    commit id: "app v1 deployed"
+    branch feature
+    checkout feature
+    commit id: "change image to v2"
+    checkout main
+    merge feature id: "PR merged after review"
+    commit id: "Argo CD syncs prod" tag: "synced"
+    branch revert
+    checkout revert
+    commit id: "git revert is the rollback"
+    checkout main
+    merge revert
+```
+
+
 ## Understanding GitOps (plain English)
 
 **The idea:** the **desired state of the cluster lives in a Git repository**. A controller **inside the cluster** (Argo CD or Flux) continuously compares what's in Git with what's running and **makes the cluster match Git**.

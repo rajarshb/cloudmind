@@ -2,6 +2,18 @@
 
 # 1.1 What problem do containers solve?
 
+<p align="center">
+  <img src="../assets/container_vs_vm.svg" alt="Virtual machines versus containers: stacks compared" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> Virtual machines vs containers</sub></p>
+
+
+<p align="center">
+  <img src="../assets/container_anatomy.svg" alt="Anatomy of a container: namespaces, cgroups, layered filesystem, capabilities around one process" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> Anatomy of a container: four tricks around one process</sub></p>
+
+
 ## Understanding this section (plain English)
 
 **What is a container?** A container is just **a normal program (process) running on a Linux machine, but wrapped in rules** so that it:

@@ -2,6 +2,12 @@
 
 # 8.4 Pod-to-Pod on the SAME node
 
+<p align="center">
+  <img src="../assets/pod_to_pod_same_node.svg" alt="Animated pod to pod on one node through veth pairs and a bridge" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Pod → Pod on the same node: veth cable + bridge</sub></p>
+
+
 **Plain English:** two Pods on the same machine are connected, via their veth cables, to a common point on the host, and the host forwards packets between them. There are two designs:
 
 - **Bridge model (Flannel, basic bridge):** both veth ends plug into one software switch (`cni0`). Pod A sends a packet to Pod B's IP; the bridge looks up B's MAC address and delivers it. It's pure layer-2 switching: no routing, no NAT, like two PCs on the same office switch.

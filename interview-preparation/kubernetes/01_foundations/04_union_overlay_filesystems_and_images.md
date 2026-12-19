@@ -2,6 +2,12 @@
 
 # 1.4 Union / overlay filesystems & images
 
+<p align="center">
+  <img src="../assets/image_layers.svg" alt="Image layers, copy-on-write and writable container layer" width="900">
+</p>
+<p align="center"><sub><b>Illustration:</b> Image layers, copy-on-write, and why data must live in volumes</sub></p>
+
+
 ## Understanding images and layers (plain English)
 
 **What is an image?** An **image** is a **read-only package** containing everything a program needs to run: a minimal operating-system file tree (like Debian or Alpine's files, but *not* a kernel), your libraries, your application, and some metadata (which command to run, which environment variables to set). A **container** is a running copy of an image.

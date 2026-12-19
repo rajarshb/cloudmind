@@ -20,6 +20,19 @@
 
 ## iptables mode: exact chain walk
 
+**Diagram: Connection tracking states**
+
+```mermaid
+stateDiagram-v2
+  [*] --> NEW: first packet SYN, a rule picks a backend
+  NEW --> ESTABLISHED: reply seen
+  ESTABLISHED --> ESTABLISHED: packets match the stored NAT entry
+  ESTABLISHED --> CLOSING: FIN or RST
+  CLOSING --> [*]: entry expires
+  NEW --> [*]: dropped or insert_failed
+```
+
+
 **Diagram: kube-proxy iptables chain walk**
 
 ```mermaid

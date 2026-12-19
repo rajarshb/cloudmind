@@ -2,6 +2,24 @@
 
 # 3.1 Anatomy of every Kubernetes object
 
+**Diagram: How the main objects relate (ER view)**
+
+```mermaid
+erDiagram
+    DEPLOYMENT ||--o{ REPLICASET : owns
+    REPLICASET ||--o{ POD : creates
+    SERVICE }o--o{ POD : "selects by label"
+    POD }o--o| CONFIGMAP : "reads config"
+    POD }o--o| SECRET : "reads secrets"
+    POD }o--o| PVC : mounts
+    PVC ||--o| PV : "binds to"
+    PV }o--|| STORAGECLASS : "created from"
+    INGRESS }o--|| SERVICE : routes
+    HPA ||--|| DEPLOYMENT : scales
+    SERVICEACCOUNT ||--o{ POD : "identity for"
+```
+
+
 ## Understanding Kubernetes objects (plain English)
 
 **What is an "object"?** Everything in Kubernetes (a Pod, a Service, a ConfigMap, a Deployment) is a **record** saved in the database. You create records by writing a YAML file and sending it to the API server. Controllers then act on them.

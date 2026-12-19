@@ -2,6 +2,23 @@
 
 # 0.2 The story: why Docker and Kubernetes exist
 
+**Diagram: The road to Kubernetes (approximate years)**
+
+```mermaid
+timeline
+    title Road to Kubernetes
+    1979 : chroot arrives in Unix
+    2000 : FreeBSD jails
+    2002-2008 : Linux namespaces and cgroups mature
+    2008 : LXC combines them
+    2013 : Docker makes containers easy
+    2014 : Kubernetes is open-sourced
+    2015 : Kubernetes 1.0 : CNCF and OCI are founded
+    2022 : dockershim removed in Kubernetes 1.24
+    2023 : Gateway API reaches v1.0
+```
+
+
 Read this like a story. It explains the whole reason these tools exist.
 
 **Chapter 1: "It works on my machine."**

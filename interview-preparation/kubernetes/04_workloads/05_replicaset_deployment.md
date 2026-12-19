@@ -22,6 +22,12 @@ Keeps N identical pods running via label selector. You almost never create one d
 
 ## Deployment (stateless apps)
 
+<p align="center">
+  <img src="../assets/rolling_update.svg" alt="Animated rolling update with maxSurge 1 and maxUnavailable 0" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> Rolling update with zero downtime</sub></p>
+
+
 ## Understanding rolling updates with real numbers
 
 **Two dials control how fast and how safely an update proceeds:**
@@ -103,6 +109,22 @@ spec:
 - Rollout stuck? → `kubectl rollout status`, `describe rs`, check readiness, quota, image pull, PDB, unschedulable.
 
 ## Deployment strategies beyond built-in
+
+**Diagram: Canary release with automatic rollback**
+
+```mermaid
+stateDiagram-v2
+  [*] --> Canary5: deploy v2 to 5 percent of traffic
+  Canary5 --> Check1: watch error rate and latency
+  Check1 --> Canary25: metrics healthy
+  Canary25 --> Check2: bake time
+  Check2 --> Full: metrics healthy
+  Check1 --> Rollback: SLO breached
+  Check2 --> Rollback: SLO breached
+  Rollback --> [*]: back to v1
+  Full --> [*]: v2 serves 100 percent
+```
+
 
 **In plain English:**
 - **Blue/green:** run the new version (green) **fully alongside** the old (blue). When green passes tests, flip the traffic switch all at once. Rollback = flip back. Cost: double resources during the switch.

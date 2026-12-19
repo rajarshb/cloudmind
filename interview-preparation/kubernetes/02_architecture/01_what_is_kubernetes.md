@@ -2,6 +2,47 @@
 
 # 2.1 What is Kubernetes?
 
+**Diagram: Kubernetes at a glance (mind map)**
+
+```mermaid
+mindmap
+  root((Kubernetes))
+    Control plane
+      API server
+      etcd
+      Scheduler
+      Controller manager
+    Nodes
+      kubelet
+      kube-proxy
+      Container runtime
+    Workloads
+      Pod
+      Deployment
+      StatefulSet
+      DaemonSet
+      Job and CronJob
+    Networking
+      Service
+      Ingress and Gateway
+      DNS
+      NetworkPolicy
+      CNI
+    Config and storage
+      ConfigMap
+      Secret
+      PV and PVC
+    Security
+      RBAC
+      Admission
+      Pod Security
+    Scaling
+      HPA
+      VPA
+      Cluster Autoscaler
+```
+
+
 ## Understanding Kubernetes (plain English)
 
 **What it does, in one sentence:** you tell Kubernetes *what you want* ("run 3 copies of this container, keep them healthy, expose them on port 80"), and Kubernetes **continuously works to make reality match that description**, across a group of machines.
@@ -28,6 +69,12 @@ Kubernetes (K8s) is an open-source **container orchestrator** and **declarative,
 What it gives you: scheduling, self-healing, rolling updates/rollbacks, service discovery, load balancing, config/secret injection, storage orchestration, autoscaling, and an **extensible API** (CRDs + controllers = operators).
 
 ## The core idea: the reconciliation loop
+
+<p align="center">
+  <img src="../assets/reconcile_loop.svg" alt="Animated reconciliation loop: desired vs actual state, a pod crashes and is recreated" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> The reconciliation loop: how Kubernetes self-heals</sub></p>
+
 
 **In plain English:** a *controller* is a small program running a never-ending loop:
 1. **Look** at what you asked for (desired state).

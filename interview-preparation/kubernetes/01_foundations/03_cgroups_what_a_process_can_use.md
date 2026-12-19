@@ -2,6 +2,12 @@
 
 # 1.3 cgroups (what a process can USE)
 
+<p align="center">
+  <img src="../assets/cpu_throttling.svg" alt="CPU throttling timeline: 50 ms quota per 100 ms period freezes requests" width="900">
+</p>
+<p align="center"><sub><b>Animated:</b> CPU limits and throttling: why p99 latency spikes while 'CPU looks fine'</sub></p>
+
+
 ## Understanding cgroups (plain English)
 
 **In plain English:** *cgroups* (control groups) let Linux **measure and limit** how much CPU, memory, disk I/O, and number of processes a group of processes may use.
