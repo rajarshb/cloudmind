@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img"><style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}.pulse{animation:pulse 2s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style><defs></defs><rect x="0" y="0" width="720" height="260" rx="10" fill="#ffffff"/>
+<text x="20" y="20" font-weight="700" fill="#121212" font-size="13">Process A (virtual)</text>
+<text x="560" y="20" font-weight="700" fill="#121212" font-size="13">Physical RAM</text>
+<text x="20" y="244" font-weight="700" fill="#121212" font-size="13">Process B (virtual)</text>
+<g font-size="11.5" fill="#121212">
+<rect x="20" y="30" width="150" height="26" fill="#e3ecf0" stroke="#cfd8dc"/><text x="28" y="48">code (libc.so)</text>
+<rect x="20" y="56" width="150" height="26" fill="#e3ecf0" stroke="#cfd8dc"/><text x="28" y="74">heap (malloc)</text>
+<rect x="20" y="82" width="150" height="26" fill="#ffffff" stroke="#cfd8dc" stroke-dasharray="3 3"/><text x="28" y="100" fill="#555c61">reserved, untouched</text>
+<rect x="20" y="150" width="150" height="26" fill="#e3ecf0" stroke="#cfd8dc"/><text x="28" y="168">code (libc.so)</text>
+<rect x="20" y="176" width="150" height="26" fill="#e3ecf0" stroke="#cfd8dc"/><text x="28" y="194">stack</text>
+<rect x="560" y="30" width="150" height="26" fill="#2e6f8e"/><text x="568" y="48" fill="#fff">libc pages (shared)</text>
+<rect x="560" y="62" width="150" height="26" fill="#e3120b"/><text x="568" y="80" fill="#fff">A heap page</text>
+<rect x="560" y="94" width="150" height="26" fill="#e3120b"/><text x="568" y="112" fill="#fff">B stack page</text>
+<rect x="560" y="126" width="150" height="50" fill="#e3ecf0" stroke="#2e6f8e"/><text x="568" y="146">page cache</text><text x="568" y="164" fill="#555c61">(file data)</text>
+<rect x="560" y="182" width="150" height="26" fill="#ffffff" stroke="#cfd8dc"/><text x="568" y="200" fill="#555c61">free</text>
+</g>
+<rect x="290" y="95" width="140" height="70" rx="6" fill="#ffffff" stroke="#121212"/><text x="360" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#121212">page tables</text><text x="360" y="140" text-anchor="middle" font-size="11" fill="#555c61">MMU + TLB</text><text x="360" y="155" text-anchor="middle" font-size="11" fill="#555c61">translate</text>
+<g fill="none" stroke-width="1.8"><path d="M170 43 C240 43 250 110 290 115" stroke="#2e6f8e" class="flow"/><path d="M170 163 C240 163 250 135 290 130" stroke="#2e6f8e" class="flow"/><path d="M430 115 C490 100 500 43 560 43" stroke="#2e6f8e" class="flow"/>
+<path d="M170 69 C230 69 250 100 290 105" stroke="#e3120b"/><path d="M430 110 C500 100 510 75 560 75" stroke="#e3120b"/><path d="M170 189 C230 189 260 150 290 150" stroke="#e3120b"/><path d="M430 150 C500 140 520 107 560 107" stroke="#e3120b"/></g>
+</svg>

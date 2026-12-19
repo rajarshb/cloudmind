@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img"><style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}.pulse{animation:pulse 2s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style><defs></defs><rect x="0" y="0" width="720" height="190" rx="10" fill="#ffffff"/>
+<rect x="10" y="60" width="150" height="70" rx="6" fill="#e3ecf0" stroke="#cfd8dc"/><text x="85" y="92" text-anchor="middle" font-weight="700" fill="#121212">grep ERROR app.log</text><text x="85" y="112" text-anchor="middle" font-size="12" fill="#555c61">process A</text>
+<rect x="290" y="72" width="140" height="46" rx="23" fill="#2e6f8e"/><text x="360" y="100" text-anchor="middle" fill="#fff" font-weight="600">kernel pipe buffer</text>
+<rect x="560" y="60" width="150" height="70" rx="6" fill="#e3ecf0" stroke="#cfd8dc"/><text x="635" y="92" text-anchor="middle" font-weight="700" fill="#121212">wc -l</text><text x="635" y="112" text-anchor="middle" font-size="12" fill="#555c61">process B</text>
+<line x1="160" y1="95" x2="290" y2="95" stroke="#2e6f8e" stroke-width="3" class="flow"/><text x="225" y="85" text-anchor="middle" font-size="12" fill="#555c61">fd 1 (stdout)</text>
+<line x1="430" y1="95" x2="560" y2="95" stroke="#2e6f8e" stroke-width="3" class="flow"/><text x="495" y="85" text-anchor="middle" font-size="12" fill="#555c61">fd 0 (stdin)</text>
+<line x1="85" y1="130" x2="85" y2="170" stroke="#e3120b" stroke-width="2"/><text x="95" y="168" font-size="12" fill="#e3120b">fd 2 (stderr) still goes to your terminal</text>
+<text x="360" y="40" text-anchor="middle" font-size="13" fill="#121212">$ grep ERROR app.log | wc -l</text>
+</svg>
