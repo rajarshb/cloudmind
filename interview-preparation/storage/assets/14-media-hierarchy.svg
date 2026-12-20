@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 430' width='780' height='430' role='img' aria-label='Storage media: speed, cost and where each sits'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='780' height='430' fill='white'/>
+<text x='390.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Storage media: speed, cost and where each sits</text>
+<text x='40' y='62.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Medium</text>
+<text x='260' y='62.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Random access</text>
+<text x='420' y='62.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Cost/TB</text>
+<text x='520' y='62.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Character</text>
+<rect x='30' y='72' width='220' height='54' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='140.0' y='103.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='42' y='104.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>CPU cache / RAM</text>
+<text x='260' y='104.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>~1-100 ns</text>
+<text x='420' y='104.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>$$$$$</text>
+<text x='520' y='104.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>volatile, tiny</text>
+<rect x='30' y='136' width='245' height='54' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='152.5' y='167.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='42' y='168.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>NVMe SSD</text>
+<text x='260' y='168.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>~70-150 µs</text>
+<text x='420' y='168.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>$$$</text>
+<text x='520' y='168.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>persistent, very fast</text>
+<rect x='30' y='200' width='270' height='54' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='165.0' y='231.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='42' y='232.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>SATA/SAS SSD</text>
+<text x='260' y='232.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>~100-250 µs</text>
+<text x='420' y='232.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>$$</text>
+<text x='520' y='232.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>persistent, fast</text>
+<rect x='30' y='264' width='295' height='54' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='177.5' y='295.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='42' y='296.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>HDD (NL-SAS)</text>
+<text x='260' y='296.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>~8-12 ms</text>
+<text x='420' y='296.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>$</text>
+<text x='520' y='296.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>persistent, big, slow random</text>
+<rect x='30' y='328' width='320' height='54' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='190.0' y='359.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='42' y='360.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Tape / cold object</text>
+<text x='260' y='360.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>seconds-minutes</text>
+<text x='420' y='360.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='400' fill='#111827'>¢</text>
+<text x='520' y='360.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>archive, cheapest per TB</text>
+<text x='390' y='410.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Faster = smaller and costlier. Real systems stack them: hot data forward (cache/flash), bulk data behind (HDD/object).</text>
+</svg>

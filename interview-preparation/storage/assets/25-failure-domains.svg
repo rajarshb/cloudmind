@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 460' width='820' height='460' role='img' aria-label='Failure domains: what protects against what'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='820' height='460' fill='white'/>
+<text x='410.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Failure domains: what protects against what</text>
+<rect x='30' y='50' width='300' height='48' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='180.0' y='78.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Disk fails</text>
+<text x='345' y='79.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ RAID / erasure coding</text>
+<rect x='30' y='108' width='320' height='48' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='190.0' y='136.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Shelf / cable / expander fails</text>
+<text x='365' y='137.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ multipath SAS, shelf-aware RAID, SyncMirror</text>
+<rect x='30' y='166' width='340' height='48' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='200.0' y='194.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Controller / node fails</text>
+<text x='385' y='195.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ HA pair (NVRAM mirror + takeover)</text>
+<rect x='30' y='224' width='360' height='48' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='210.0' y='252.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Rack / row / power feed fails</text>
+<text x='405' y='253.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ spread copies across racks, A/B power</text>
+<rect x='30' y='282' width='380' height='48' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='220.0' y='310.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Whole site lost (fire, flood, power)</text>
+<text x='425' y='311.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ sync/async replication, MetroCluster, DR site</text>
+<rect x='30' y='340' width='400' height='48' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='230.0' y='368.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Human error, bug, corruption</text>
+<text x='445' y='369.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ snapshots, backups, versioning (replication copies mistakes!)</text>
+<rect x='30' y='398' width='420' height='48' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='240.0' y='426.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Ransomware / malicious admin</text>
+<text x='465' y='427.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ immutable snapshots, WORM, isolated vault, multi-admin approval</text>
+<text x='410' y='450.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Each technique covers failures only up to its own level. &#x27;We have RAID 6&#x27; answers only the first row.</text>
+</svg>

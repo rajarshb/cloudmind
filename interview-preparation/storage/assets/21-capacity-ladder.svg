@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 420' width='780' height='420' role='img' aria-label='The capacity ladder: raw → usable → effective'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='780' height='420' fill='white'/>
+<text x='390.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>The capacity ladder: raw → usable → effective</text>
+<rect x='60' y='55' width='600' height='52' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='360.0' y='85.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAW  92 TB</text>
+<text x='672' y='85.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>24 × 3.84 TB drives</text>
+<rect x='60' y='117' width='440' height='52' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='280.0' y='147.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>minus RAID parity, spares, right-sizing, WAFL reserve</text>
+<text x='512' y='147.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>≈ 30% overhead</text>
+<rect x='60' y='179' width='440' height='52' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='280.0' y='209.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>USABLE  ~65 TiB</text>
+<text x='512' y='209.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>what you can physically store</text>
+<rect x='60' y='241' width='600' height='52' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='360.0' y='271.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>× data reduction (dedupe × compression × compaction) e.g. 3:1</text>
+<text x='672' y='271.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>depends on YOUR data</text>
+<rect x='60' y='303' width='600' height='52' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='360.0' y='333.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>EFFECTIVE  ~195 TiB</text>
+<text x='672' y='333.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>what the sales sheet quotes</text>
+<text x='390' y='395.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>If your data reduces less than promised, USABLE runs out first. Thin overcommit adds a third gap: provisioned vs physical.</text>
+</svg>

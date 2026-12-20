@@ -1,0 +1,124 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 470' width='820' height='470' role='img' aria-label='RAID layouts: where data (D), mirror copies (M) and parity (P/Q) live'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='820' height='470' fill='white'/>
+<text x='410.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>RAID layouts: where data (D), mirror copies (M) and parity (P/Q) live</text>
+<text x='108' y='50.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAID 0 (stripe)</text>
+<text x='55' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d1</text>
+<text x='107' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d2</text>
+<text x='159' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d3</text>
+<rect x='30' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='54.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D1</text>
+<rect x='82' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='106.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D2</text>
+<rect x='134' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='158.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D3</text>
+<rect x='30' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='54.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D4</text>
+<rect x='82' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='106.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D5</text>
+<rect x='134' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='158.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D6</text>
+<text x='108' y='164.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>fast, NO protection</text>
+<text x='282' y='50.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAID 1 (mirror)</text>
+<text x='255' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d1</text>
+<text x='307' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d2</text>
+<rect x='230' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='254.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D1</text>
+<rect x='282' y='78' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='306.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M1</text>
+<rect x='230' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='254.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D2</text>
+<rect x='282' y='110' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='306.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M2</text>
+<text x='282' y='164.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>50% usable, 1 failure/pair</text>
+<text x='534' y='50.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAID 5 (rotating parity)</text>
+<text x='455' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d1</text>
+<text x='507' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d2</text>
+<text x='559' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d3</text>
+<text x='611' y='70.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d4</text>
+<rect x='430' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='454.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D1</text>
+<rect x='482' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='506.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D2</text>
+<rect x='534' y='78' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='558.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D3</text>
+<rect x='586' y='78' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='610.0' y='95.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P1</text>
+<rect x='430' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='454.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D4</text>
+<rect x='482' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='506.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D5</text>
+<rect x='534' y='110' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='558.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P2</text>
+<rect x='586' y='110' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='610.0' y='127.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D6</text>
+<rect x='430' y='142' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='454.0' y='159.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D7</text>
+<rect x='482' y='142' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='506.0' y='159.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P3</text>
+<rect x='534' y='142' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='558.0' y='159.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D8</text>
+<rect x='586' y='142' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='610.0' y='159.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D9</text>
+<text x='534' y='196.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>(N-1)/N usable, 1 failure</text>
+<text x='160' y='270.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAID 6 (two parities)</text>
+<text x='55' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d1</text>
+<text x='107' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d2</text>
+<text x='159' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d3</text>
+<text x='211' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d4</text>
+<text x='263' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d5</text>
+<rect x='30' y='298' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='54.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D1</text>
+<rect x='82' y='298' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='106.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D2</text>
+<rect x='134' y='298' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='158.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D3</text>
+<rect x='186' y='298' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='210.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P1</text>
+<rect x='238' y='298' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='262.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>Q1</text>
+<rect x='30' y='330' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='54.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D4</text>
+<rect x='82' y='330' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='106.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D5</text>
+<rect x='134' y='330' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='158.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P2</text>
+<rect x='186' y='330' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='210.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>Q2</text>
+<rect x='238' y='330' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='262.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D6</text>
+<rect x='30' y='362' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='54.0' y='379.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D7</text>
+<rect x='82' y='362' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='106.0' y='379.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>P3</text>
+<rect x='134' y='362' width='48' height='28' rx='4' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='158.0' y='379.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>Q3</text>
+<rect x='186' y='362' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='210.0' y='379.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D8</text>
+<rect x='238' y='362' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='262.0' y='379.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D9</text>
+<text x='160' y='416.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>(N-2)/N usable, 2 failures</text>
+<text x='534' y='270.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>RAID 10 (stripe of mirrors)</text>
+<text x='455' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d1</text>
+<text x='507' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d2</text>
+<text x='559' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d3</text>
+<text x='611' y='290.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='400' fill='#6b7280'>d4</text>
+<rect x='430' y='298' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='454.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D1</text>
+<rect x='482' y='298' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='506.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M1</text>
+<rect x='534' y='298' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='558.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D2</text>
+<rect x='586' y='298' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='610.0' y='315.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M2</text>
+<rect x='430' y='330' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='454.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D3</text>
+<rect x='482' y='330' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='506.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M3</text>
+<rect x='534' y='330' width='48' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='558.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>D4</text>
+<rect x='586' y='330' width='48' height='28' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='610.0' y='347.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>M4</text>
+<text x='534' y='384.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>50% usable, best random writes</text>
+<text x='410' y='455.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Write penalty (backend I/Os per small host write):  RAID 10 = 2 · RAID 5 = 4 · RAID 6 = 6</text>
+</svg>

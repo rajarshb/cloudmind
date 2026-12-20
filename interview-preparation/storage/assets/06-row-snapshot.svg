@@ -1,0 +1,29 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 380' width='760' height='380' role='img' aria-label='Redirect-on-write snapshot (WAFL / ZFS)'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='760' height='380' fill='white'/>
+<text x='380.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Redirect-on-write snapshot (WAFL / ZFS)</text>
+<rect x='40' y='70' width='130' height='44' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='105.0' y='96.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Active root</text>
+<rect x='40' y='250' width='130' height='44' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='105.0' y='276.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Snapshot root</text>
+<rect x='300' y='70' width='110' height='40' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='355.0' y='94.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>Indirect A</text>
+<rect x='300' y='250' width='110' height='40' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='355.0' y='274.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>Indirect A (old)</text>
+<rect x='520' y='70' width='100' height='40' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='570.0' y='86.425' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>Block B&#x27;</text>
+<text x='570.0' y='102.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>(new)</text>
+<rect x='520' y='150' width='100' height='40' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='570.0' y='174.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>Block C</text>
+<rect x='520' y='250' width='100' height='40' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='570.0' y='266.425' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>Block B</text>
+<text x='570.0' y='282.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>(old)</text>
+<line x1='170' y1='92' x2='300' y2='90' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='410' y1='85' x2='520' y2='90' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='410' y1='100' x2='520' y2='165' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='170' y1='272' x2='300' y2='270' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='410' y1='265' x2='520' y2='270' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='410' y1='280' x2='520' y2='185' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='380' y='335.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Overwrite of B writes B&#x27; elsewhere; snapshot still points to B. Creation = copy of root pointer (instant, 0 space).</text>
+<text x='380' y='355.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Unlike COW (LVM), no extra read+write on first overwrite. Cost shows up as retained blocks.</text>
+</svg>

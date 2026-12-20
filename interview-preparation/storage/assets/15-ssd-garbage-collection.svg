@@ -1,0 +1,73 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 420' width='800' height='420' role='img' aria-label='Why SSDs amplify writes: pages are written, only blocks can be erased'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='800' height='420' fill='white'/>
+<text x='400.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Why SSDs amplify writes: pages are written, only blocks can be erased</text>
+<text x='40' y='60.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Flash block = 8 pages (real: 256+).  V = valid data   S = stale (old copy)   _ = free</text>
+<text x='40' y='92.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='700' fill='#111827'>Block 2 (before GC): 3 valid, 5 stale</text>
+<rect x='40' y='100' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='57.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='78' y='100' width='34' height='34' rx='4' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='95.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>S</text>
+<rect x='116' y='100' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='133.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='154' y='100' width='34' height='34' rx='4' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='171.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>S</text>
+<rect x='192' y='100' width='34' height='34' rx='4' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='209.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>S</text>
+<rect x='230' y='100' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='247.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='268' y='100' width='34' height='34' rx='4' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='285.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>S</text>
+<rect x='306' y='100' width='34' height='34' rx='4' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='323.0' y='121.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>S</text>
+<text x='40' y='182.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='700' fill='#111827'>Free block 7: GC copies the 3 valid pages here</text>
+<rect x='40' y='190' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='57.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='78' y='190' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='95.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='116' y='190' width='34' height='34' rx='4' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='133.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>V</text>
+<rect x='154' y='190' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='171.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='192' y='190' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='209.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='230' y='190' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='247.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='268' y='190' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='285.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='306' y='190' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='323.0' y='211.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<line x1='190' y1='136' x2='190' y2='188' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='194.0' y='157.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>① copy valid pages</text>
+<text x='40' y='272.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='700' fill='#111827'>Block 2 after ERASE: fully free again</text>
+<rect x='40' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='57.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='78' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='95.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='116' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='133.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='154' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='171.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='192' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='209.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='230' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='247.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='268' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='285.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<rect x='306' y='280' width='34' height='34' rx='4' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='323.0' y='301.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>_</text>
+<line x1='190' y1='226' x2='190' y2='278' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='194.0' y='247.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>② erase whole block</text>
+<rect x='430' y='100' width='340' height='120' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='600.0' y='134.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Write amplification (WAF)</text>
+<text x='600.0' y='149.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>= bytes written to flash ÷ bytes the host wrote</text>
+<text x='600.0' y='164.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Freeing 5 pages cost 3 extra copies</text>
+<text x='600.0' y='179.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Fuller drive → fewer stale pages per block</text>
+<text x='600.0' y='194.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>→ more copying → higher WAF → slower + wear</text>
+<rect x='430' y='250' width='340' height='110' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='600.0' y='279.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Mitigations</text>
+<text x='600.0' y='294.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>over-provisioning (hidden spare space)</text>
+<text x='600.0' y='309.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>TRIM/UNMAP (tell SSD what is deleted)</text>
+<text x='600.0' y='324.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>keep drives &lt; ~80% full</text>
+<text x='600.0' y='339.2' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>choose DWPD to match write rate</text>
+</svg>

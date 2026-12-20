@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 400' width='780' height='400' role='img' aria-label='What cat /mnt/data/projects/a.c does over NFS'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='780' height='400' fill='white'/>
+<text x='390.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>What cat /mnt/data/projects/a.c does over NFS</text>
+<rect x='60' y='60' width='150' height='50' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='135.0' y='89.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Client</text>
+<rect x='570' y='60' width='150' height='50' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='645.0' y='89.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>NAS server</text>
+<line x1='135' y1='110' x2='135' y2='360' stroke='#9ca3af' stroke-width='2'/>
+<line x1='645' y1='110' x2='645' y2='360' stroke='#9ca3af' stroke-width='2'/>
+<line x1='135' y1='150' x2='645' y2='150' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='394.0' y='145.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>LOOKUP root, &#x27;projects&#x27;</text>
+<line x1='645' y1='175' x2='135' y2='175' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='394.0' y='170.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>handle P</text>
+<line x1='135' y1='205' x2='645' y2='205' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='394.0' y='200.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>LOOKUP P, &#x27;a.c&#x27;</text>
+<line x1='645' y1='230' x2='135' y2='230' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='394.0' y='225.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>handle F</text>
+<line x1='135' y1='260' x2='645' y2='260' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='394.0' y='255.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>GETATTR F</text>
+<line x1='645' y1='285' x2='135' y2='285' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='394.0' y='280.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>size 18,000 B, perms OK</text>
+<line x1='135' y1='315' x2='645' y2='315' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='394.0' y='310.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>READ F, offset 0, 18000</text>
+<line x1='645' y1='340' x2='135' y2='340' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='394.0' y='335.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#374151'>data</text>
+<text x='390' y='385.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>4 round trips before the first byte arrives: 10,000 small files ≈ 40,000 round trips. That is why NAS struggles with small files.</text>
+</svg>

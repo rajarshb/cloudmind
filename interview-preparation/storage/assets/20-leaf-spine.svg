@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 400' width='780' height='400' role='img' aria-label='Leaf-spine fabric: any two servers are exactly two hops apart'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='780' height='400' fill='white'/>
+<text x='390.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Leaf-spine fabric: any two servers are exactly two hops apart</text>
+<rect x='120' y='60' width='140' height='45' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='190.0' y='87.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Spine 1</text>
+<rect x='340' y='60' width='140' height='45' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='410.0' y='87.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Spine 2</text>
+<rect x='560' y='60' width='140' height='45' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='630.0' y='87.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Spine 3</text>
+<rect x='60' y='220' width='130' height='45' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='125.0' y='247.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Leaf 1</text>
+<line x1='190' y1='105' x2='125' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='410' y1='105' x2='125' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='630' y1='105' x2='125' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<rect x='230' y='220' width='130' height='45' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='295.0' y='247.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Leaf 2</text>
+<line x1='190' y1='105' x2='295' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='410' y1='105' x2='295' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='630' y1='105' x2='295' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<rect x='400' y='220' width='130' height='45' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='465.0' y='247.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Leaf 3</text>
+<line x1='190' y1='105' x2='465' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='410' y1='105' x2='465' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='630' y1='105' x2='465' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<rect x='570' y='220' width='130' height='45' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='635.0' y='247.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Leaf 4</text>
+<line x1='190' y1='105' x2='635' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='410' y1='105' x2='635' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<line x1='630' y1='105' x2='635' y2='220' stroke='#9ca3af' stroke-width='1.2'/>
+<rect x='60' y='310' width='130' height='40' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='125.0' y='333.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>compute servers</text>
+<line x1='125' y1='265' x2='125' y2='310' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='230' y='310' width='130' height='40' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='295.0' y='333.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>compute servers</text>
+<line x1='295' y1='265' x2='295' y2='310' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='400' y='310' width='130' height='40' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='465.0' y='333.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>storage array</text>
+<line x1='465' y1='265' x2='465' y2='310' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='570' y='310' width='130' height='40' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='635.0' y='333.85' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>storage array</text>
+<line x1='635' y1='265' x2='635' y2='310' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='390' y='385.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>Oversubscription = server-facing bandwidth ÷ uplink bandwidth. 3-4:1 general compute · 1:1 (non-blocking) for storage and AI back-end.</text>
+</svg>

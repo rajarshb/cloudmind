@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 520' width='860' height='520' role='img' aria-label='One database volume, end to end: every component it depends on'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='860' height='520' fill='white'/>
+<text x='430.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>One database volume, end to end: every component it depends on</text>
+<rect x='20' y='50' width='180' height='60' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='110.0' y='76.8375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='700' fill='#111827'>Postgres on host</text>
+<text x='110.0' y='91.2125' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='700' fill='#111827'>(needs 1 ms writes)</text>
+<rect x='240' y='50' width='180' height='60' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='330.0' y='76.8375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>XFS on LVM on</text>
+<text x='330.0' y='91.2125' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>multipath device</text>
+<rect x='460' y='50' width='180' height='60' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='550.0' y='76.975' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>2 × FC HBA → Fabric A/B</text>
+<text x='550.0' y='90.725' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>(zoned, 2 paths each)</text>
+<rect x='680' y='50' width='160' height='60' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='760.0' y='76.975' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>Array FC LIFs</text>
+<text x='760.0' y='90.725' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='400' fill='#111827'>(ALUA paths)</text>
+<line x1='200' y1='80' x2='240' y2='80' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='420' y1='80' x2='460' y2='80' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='640' y1='80' x2='680' y2='80' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='60' y='170' width='250' height='70' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='185.0' y='201.8375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>LUN in volume vol_db_data</text>
+<text x='185.0' y='216.2125' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>(snapshot policy, QoS, thin)</text>
+<rect x='350' y='170' width='220' height='70' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='460.0' y='201.8375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Aggregate (RAID-DP on SSD)</text>
+<text x='460.0' y='216.2125' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>owned by Node 1</text>
+<rect x='610' y='170' width='230' height='70' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='725.0' y='201.8375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>NVMe SSDs in shelf</text>
+<text x='725.0' y='216.2125' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>(dual-path to both nodes)</text>
+<line x1='760' y1='110' x2='200' y2='170' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='310' y1='205' x2='350' y2='205' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='570' y1='205' x2='610' y2='205' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='20' y='300' width='250' height='80' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='145.0' y='329.65' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Protection chain</text>
+<text x='145.0' y='344.025' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>snapshot hourly → SnapMirror async →</text>
+<text x='145.0' y='358.4' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>DR cluster + vault (locked)</text>
+<rect x='300' y='300' width='250' height='80' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='425.0' y='329.65' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Network &amp; services</text>
+<text x='425.0' y='344.025' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>MTU, VLAN, zoning, DNS/NTP,</text>
+<text x='425.0' y='358.4' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>intercluster links</text>
+<rect x='580' y='300' width='260' height='80' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='710.0' y='329.65' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>Facility &amp; people</text>
+<text x='710.0' y='344.025' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>power A/B, cooling, rack, runbooks,</text>
+<text x='710.0' y='358.4' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>change control, monitoring</text>
+<text x='430' y='415.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Every box is a dependency: if it fails or is misconfigured, the DB sees it as latency, errors or an outage.</text>
+<text x='430' y='440.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='400' fill='#111827'>Ask for any component: (1) what depends on me? (2) what do I depend on? (3) what breaks first if I fail? (4) how would I know?</text>
+</svg>

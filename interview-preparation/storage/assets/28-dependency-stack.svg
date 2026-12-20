@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 560' width='860' height='560' role='img' aria-label='The dependency stack: failures travel UP, load travels DOWN'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='860' height='560' fill='white'/>
+<text x='430.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>The dependency stack: failures travel UP, load travels DOWN</text>
+<rect x='120' y='50' width='620' height='52' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='430.0' y='80.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Application &amp; users</text>
+<rect x='120' y='112' width='620' height='52' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='430.0' y='142.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>OS · filesystem · LVM · multipath</text>
+<rect x='120' y='174' width='620' height='52' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='430.0' y='204.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>HBA / NIC · drivers · timeouts</text>
+<rect x='120' y='236' width='620' height='52' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='430.0' y='266.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Cabling · optics · switches · VLAN/zoning · MTU</text>
+<rect x='120' y='298' width='620' height='52' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='430.0' y='328.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Array: ports · protocol · CPU · cache/NVRAM</text>
+<rect x='120' y='360' width='620' height='52' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='430.0' y='390.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Array: WAFL/filesystem · RAID/EC · efficiency · snapshots</text>
+<rect x='120' y='422' width='620' height='52' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='430.0' y='452.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Media: SSD / HDD · firmware · wear</text>
+<rect x='120' y='484' width='620' height='52' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.5'/>
+<text x='430.0' y='514.375' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12.5' font-weight='700' fill='#111827'>Facility: power A/B · cooling · racks · time · DNS/AD · people/process</text>
+<line x1='60' y1='520' x2='60' y2='70' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='36' y='300.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>failure</text>
+<text x='30' y='318.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>propagates</text>
+<text x='36' y='336.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>UP</text>
+<line x1='800' y1='70' x2='800' y2='520' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<text x='814' y='290.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#1d4ed8'>load</text>
+<text x='805' y='308.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#1d4ed8'>pushes</text>
+<text x='805' y='326.0' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#1d4ed8'>DOWN</text>
+<text x='430' y='548.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>A fault at one layer appears as a symptom several layers above it; a workload change at the top becomes pressure on everything below.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 400' width='820' height='400' role='img' aria-label='Ceph CRUSH: placement is computed, not looked up'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#374151'/></marker></defs>
+<rect width='820' height='400' fill='white'/>
+<text x='410.0' y='28' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>Ceph CRUSH: placement is computed, not looked up</text>
+<rect x='30' y='70' width='150' height='55' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/>
+<text x='105.0' y='93.925' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Object name</text>
+<text x='105.0' y='110.175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>&#x27;photo-91.jpg&#x27;</text>
+<rect x='230' y='70' width='150' height='55' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/>
+<text x='305.0' y='93.925' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>hash → PG 7.3a</text>
+<text x='305.0' y='110.175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'>(placement group)</text>
+<rect x='430' y='70' width='170' height='55' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/>
+<text x='515.0' y='93.925' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>CRUSH(PG, cluster map,</text>
+<text x='515.0' y='110.175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>rule: 3 racks)</text>
+<rect x='650' y='70' width='140' height='55' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='720.0' y='102.05' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>OSDs 12, 57, 301</text>
+<line x1='180' y1='97' x2='230' y2='97' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='380' y1='97' x2='430' y2='97' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<line x1='600' y1='97' x2='650' y2='97' stroke='#374151' stroke-width='1.8' marker-end='url(#ar)'/>
+<rect x='120' y='190' width='180' height='110' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='210.0' y='249.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='210' y='210.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Rack 1</text>
+<rect x='140' y='225' width='60' height='30' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='170.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD 12</text>
+<rect x='220' y='225' width='60' height='30' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='250.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='140' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='170.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='220' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='250.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<line x1='715' y1='125' x2='170' y2='225' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<rect x='340' y='190' width='180' height='110' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='430.0' y='249.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='430' y='210.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Rack 2</text>
+<rect x='360' y='225' width='60' height='30' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='390.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD 57</text>
+<rect x='440' y='225' width='60' height='30' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='470.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='360' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='390.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='440' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='470.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<line x1='715' y1='125' x2='390' y2='225' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<rect x='560' y='190' width='180' height='110' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='650.0' y='249.55' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='400' fill='#111827'></text>
+<text x='650' y='210.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>Rack 3</text>
+<rect x='580' y='225' width='60' height='30' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/>
+<text x='610.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD 301</text>
+<rect x='660' y='225' width='60' height='30' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='690.0' y='243.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='580' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='610.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<rect x='660' y='262' width='60' height='28' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.5'/>
+<text x='690.0' y='279.675' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10.5' font-weight='400' fill='#111827'>OSD ..</text>
+<line x1='715' y1='125' x2='610' y2='225' stroke='#16a34a' stroke-width='1.8' marker-end='url(#ar)' stroke-dasharray='6 4'/>
+<text x='410' y='340.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>The CLIENT runs the calculation itself and talks straight to the OSDs: no central lookup table in the data path.</text>
+<text x='410' y='362.0' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11.5' font-weight='400' fill='#111827'>A disk dies → cluster map changes → CRUSH recomputes → affected PGs copy themselves to new OSDs (recovery/backfill).</text>
+</svg>
